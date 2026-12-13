@@ -72,7 +72,22 @@ nav a:hover{color:var(--ink-strong)}
 <nav><div class="wrap"><b>Aniketh Chigullapally</b><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch dark or bright theme">Bright</button></div></nav>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:64px 24px 56px}
+.mq{overflow:hidden;border-bottom:1px solid var(--rule);padding:12px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.mq-track{display:flex;gap:10px;width:max-content;animation:mq 45s linear infinite}
+.mq:hover .mq-track,.mq:focus-within .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 5px))}}
+.mqi{position:relative;display:block;height:200px;flex:none;overflow:hidden;background:var(--media);text-decoration:none}
+.mqi video,.mqi img{height:100%;width:auto;display:block}
+.mqi span{position:absolute;left:10px;bottom:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px}
+@media (max-width:640px){.mqi{height:130px}}
+@media (prefers-reduced-motion:reduce){.mq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.mq-track{animation:none}}
+</style>
+<div class="mq" aria-label="Project clips"><div class="mq-track" id="mq"></div></div>
+
+<style>
+.hero{display:block;padding:48px 24px 56px}
+.hero h1{max-width:14em}
+.hero .lead{max-width:40em}
 .me{display:flex;align-items:center;gap:16px;margin-bottom:28px}
 .me img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
 .me b{font-size:20px;font-weight:400}
@@ -101,10 +116,7 @@ nav a:hover{color:var(--ink-strong)}
       <a class="btn" href="https://github.com/chaniketh">GitHub</a>
     </div>
   </div>
-  <figure style="margin:0" class="rot" aria-label="Project photos">
-    <div class="rv" id="rv"></div>
-    <p class="cap" id="rcap"></p>
-  </figure>
+
 </header>
 
 
@@ -311,13 +323,10 @@ $('plist').innerHTML=P.map((p,i)=>`<article class="p ${PC[i]||'c1'}" id="p${i}">
   ${p.vid?`<figure style="margin:0"><div class="v"><video src="${esc(p.vid)}" ${p.poster?`poster="${esc(p.poster)}"`:''} autoplay muted loop playsinline preload="metadata"></video></div>${p.vcap?`<p class="cap">${esc(p.vcap)}</p>`:''}</figure>`:''}
  </div></article>`).join('');
 
-const R=[0,1,2,3,4].map(i=>({th:TH[i],n:SN[i],i}));
-$('rv').innerHTML=R.map((r,k)=>`<a href="#p${r.i}" class="${k?'':'on'}"><img src="media/thumb_${r.th}.jpg" alt="${esc(r.n)}"></a>`).join('')+`<div class="dots">${R.map((r,k)=>`<button type="button" aria-label="Show ${esc(r.n)}" class="${k?'':'on'}"></button>`).join('')}</div>`;
-let ri=0;const slides=[...$('rv').querySelectorAll('a')],dots=[...$('rv').querySelectorAll('.dots button')];
-const show=k=>{ri=k;slides.forEach((x,j)=>x.classList.toggle('on',j===k));dots.forEach((x,j)=>x.classList.toggle('on',j===k));$('rcap').textContent=R[k].n};
-dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);restart()}));
-let timer;const restart=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show((ri+1)%R.length),3500)};
-show(0);restart();
+
+const MQ=[['mq_worma.mp4',0,'WorMa'],['mq_ciri.mp4',1,'CIRI'],['mq_touchline.mp4',2,'Touchline'],['mq_tankbot.mp4',3,'TankBot'],['thumb_navbot.jpg',4,'SLAM NavBot']];
+const mqItem=([f,i,n],dup)=>`<a class="mqi" href="#p${i}"${dup?' aria-hidden="true" tabindex="-1"':''}>${/\.mp4$/.test(f)?`<video src="media/${f}" autoplay muted loop playsinline preload="metadata"></video>`:`<img src="media/${f}" alt="${dup?'':esc(n)}">`}<span>${esc(n)}</span></a>`;
+$('mq').innerHTML=MQ.map(x=>mqItem(x,0)).join('')+MQ.map(x=>mqItem(x,1)).join('');
 $('mlist').innerHTML=M.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
 $('xlist').innerHTML=X.map(([h,w,p])=>`<div class="x"><div><h3>${esc(h)}</h3><div class="when">${esc(w)}</div></div><p>${esc(p)}</p></div>`).join('');
 $('slist').innerHTML=S.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
