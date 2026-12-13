@@ -30,10 +30,10 @@ const P=[
  tools:['MuJoCo','Deformable contact','HX711 load cell','Dynamixel','Data logging','CPG','ESP32','TPU flexures'],
  vid:'media/ciri_robot_vs_mujoco.mp4',poster:'media/thumb_ciri.jpg',vcap:'Left: the robot on towel (1.8× speed). Right: the MuJoCo simulation of the same climb (6× simulated time).',clip:'media/mq_ciri.mp4',thumb:'media/thumb_ciri.jpg',
  demo:'https://drive.google.com/drive/folders/1iXYajJVCxqCgrLHQqBPgp3xgPJ02CE6V'},
-{id:'touchline',k:'c3',t:'Touchline',sub:'Hierarchical multi-agent RL for football',when:'Fall 2026',ctx:'Reinforcement Learning course · team of 5',
+{id:'touchline',k:'c3',t:'Touchline',sub:'Hierarchical multi-agent RL for football',when:'Fall 2026',ctx:'',
  brief:'A learned manager directs two learned player networks in full 11 v 11 football. I built the manager.',
  sum:'Can a manager that changes instructions mid-match beat sticking to one tactic? We built a two-level RL team in a patched Google Research Football, and I built the manager agent that sets tactics and duties.',
- role:'I built the manager: the top-level agent that reads the score, clock and opponent and sets tactics and per-player duties about every 10 s.',team:'Team of five',
+ role:'I built the manager: the top-level agent that reads the score, clock and opponent and sets tactics and per-player duties about every 10 s.',team:'',
  res:'Trained goalkeeper: goals conceded on shots fell from 69% to 16% per attack, below the game’s built-in keeper (19%).',
  problem:['Fixed tactics can’t react to the score or to how the opponent plays.','The question: can a learned manager, talking to players only through readable duties, adapt better than any fixed tactic?'],
  process:['Three networks: the manager, one MAPPO policy shared by ten outfield players (centralised critic, decentralised execution), and a separate goalkeeper network, all trained with PPO in full 11 v 11 matches.','Patched Google Research Football fork: more realistic ball physics, agent-controlled kick power and player archetypes, every patch switchable and tested against the upstream engine.','Keeper reward iterated through three versions to stop reward hacking.'],
@@ -41,10 +41,10 @@ const P=[
  lessons:['Within one opponent, switching tactics mid-match didn’t pay.','Drills don’t transfer: the keeper matched the game’s keeper in drills but conceded 0.75 goals per full match.','Rewards get gamed: the keeper hid in the net and attackers kicked the ball out for progress reward until potential-based shaping fixed it.'],
  tools:['PPO','MAPPO','Multi-agent RL','Reward shaping','Python','Google Research Football'],
  vid:'media/mq_touchline.mp4',poster:'media/thumb_touchline.jpg',vcap:'Match footage from training.',clip:'media/mq_touchline.mp4',thumb:'media/thumb_touchline.jpg',demo:''},
-{id:'depthgate',k:'c4',t:'DepthGate',sub:'Depth-gated UKF localization with closed-loop control',when:'Spring 2026',ctx:'State Estimation course · team of 2',
+{id:'depthgate',k:'c4',t:'DepthGate',sub:'Depth-gated UKF localization with closed-loop control',when:'Spring 2026',ctx:'',
  brief:'An overhead depth camera tracks a robot with a depth-gated UKF at ≈25 Hz and drives it to goals over Wi-Fi.',
  sum:'Track a differential-drive robot from a fixed overhead depth camera and drive it to clicked goals. An empty-scene depth baseline plus colour gating cuts 307,200 pixels per frame to a few hundred high-confidence ones, feeding a four-state UKF that closes the loop at about 25 Hz.',
- role:'Co-built the full system: perception pipeline, UKF, calibration and closed-loop controller.',team:'With Tejas Sriganesh',
+ role:'Co-built the full system: perception pipeline, UKF, calibration and closed-loop controller.',team:'',
  res:'Converges to sequential goals within an 11 cm tolerance, running end to end at ≈25 Hz on a single CPU thread.',
  problem:['A fixed overhead camera has to find a small robot among background clutter in every frame, in real time.','An EKF struggles here: ray-casting against the robot gives discontinuous Jacobians right at its silhouette, where the information is.'],
  process:['Intel RealSense D435 at 110 cm over a 76 × 102 cm workspace; the robot runs an ESP32 UDP server for PWM commands and encoder telemetry.','Stage 1: a per-pixel empty-scene depth baseline gate (3σ) removes 85–95% of pixels in under 1 ms.','Stage 2: ray-cast a cylinder at the predicted state and combine depth and HSV colour into a per-pixel responsibility γ, summarized as a γ-weighted centroid plus heading from the robot’s wedge cut-out.','Four-state UKF (x, y, z, θ) with measurement noise scaled by 1/Σγ, so weak frames count less.','Calibrated the PWM-to-velocity map from trials: 16.325 counts/cm (n = 11) and 132.7°/s yaw rate (n = 10).','Two-phase TURN/DRIVE go-to-pose controller over UDP, extended to follow planned waypoint paths through a maze layout.'],
@@ -52,10 +52,10 @@ const P=[
  lessons:['Calibrating yaw with the 20 cm body diameter instead of the 18 cm wheelbase under-estimated yaw rate by 13%; correcting it raised 117.5 to 132.7°/s across the filter and controller.','Next: motion-capture or AprilTag ground truth, a per-pixel UKF update, and an ablation of each gating stage.'],
  tools:['UKF','Intel RealSense','OpenCV','Python','ESP32','UDP','Calibration'],
  vid:'media/depthgate_maze.mp4',poster:'media/thumb_depthgate.jpg',vcap:'Overhead camera view: the UKF pose estimate tracks the robot along a planned path (1.5× speed).',clip:'media/depthgate_goal.mp4',thumb:'media/thumb_depthgate.jpg',demo:''},
-{id:'tankbot',k:'c5',t:'TankBot',sub:'All-terrain robot with an onboard LLM',when:'Jan – May 2026',ctx:'Advanced Mechatronics · team of 3',
+{id:'tankbot',k:'c5',t:'TankBot',sub:'All-terrain robot with an onboard LLM',when:'Jan – May 2026',ctx:'',
  brief:'Tracked robot that carries open liquids on a ±2° stabilized platform while a Jetson turns LLM tool calls into motion.',
  sum:'The goal: carry open containers over uneven ground without spilling. I owned the stabilization system, which holds the payload within ±2° at 100 Hz while a Jetson handles LLM-driven commands.',
- role:'I owned the stabilization controller and the plant model.',team:'Team of three',
+ role:'I owned the stabilization controller and the plant model.',team:'',
  res:'Two-axis payload held within ±2° at 100 Hz.',
  problem:['Custom TPU tracks pushed disturbances from the drivetrain into the platform.','The first PID controller recovered slowly and jittered after every bump.'],
  process:['Modelled the platform as an inverted pendulum on a moving cart using Lagrangian mechanics.','Replaced PID with pole-placement state feedback after logged IMU data showed poor disturbance rejection; complementary-filter IMU fusion.','Three tiers: Jetson Orin (NixOS) for host-side inference, an Arduino Mega for drive and an Arduino Uno for stabilization.','Dockerized FastAPI/WebSocket server maps Llama 3.1 tool calls (Ollama) to motor commands; WireGuard-tunnelled public gateway.'],
@@ -64,7 +64,7 @@ const P=[
  tools:['Jetson Orin','Pole placement','Arduino','FastAPI','Docker','Ollama','WireGuard'],
  vid:'media/mq_tankbot.mp4',poster:'media/thumb_tankbot.jpg',vcap:'TankBot driving.',clip:'media/mq_tankbot.mp4',thumb:'media/thumb_tankbot.jpg',
  demo:'https://drive.google.com/drive/folders/1Uf6yE9DsoBVAA865nZWGS0uQL8QfFuZo'},
-{id:'navbot',k:'c6',t:'SLAM NavBot',sub:'Autonomous mapping robot',when:'Jan 2026',ctx:'Robot Localization & Navigation course',
+{id:'navbot',k:'c6',t:'SLAM NavBot',sub:'Autonomous mapping robot',when:'Jan 2026',ctx:'',
  brief:'Untethered ROS robot running 2D LiDAR SLAM on a Raspberry Pi.',
  sum:'An untethered ROS robot that maps rooms and localizes itself with onboard 2D LiDAR SLAM.',
  role:'Build, integration and tuning.',team:'',
@@ -85,20 +85,20 @@ const P=[
  outcome:['Working prototype collecting real plantar-pressure data.'],
  lessons:['The map shows conductance above rest (µS), not calibrated force yet.','Three sensels aren’t responding yet, and the ESP32-C6 ADC saturates on very hard presses.'],
  tools:['ESP32-C6','Analog mux','Flex PCB','Velostat','Web Serial','Python'],vid:'media/vela_heatmap.mp4',poster:'media/thumb_vela.jpg',vcap:'Live viewer: the pressure map lights up under the forefoot and heel as weight shifts on the insole.',thumb:'media/thumb_vela.jpg',clip:'',demo:''},
-{id:'pendulum',k:'c8',t:'Inverted pendulum',sub:'Self-balancing reaction wheel',when:'Fall 2025',ctx:'Mechatronics course · team of 3',
+{id:'pendulum',k:'c8',t:'Inverted pendulum',sub:'Self-balancing reaction wheel',when:'Fall 2025',ctx:'',
  brief:'Reaction-wheel pendulum modelled from first principles and balanced with state feedback.',
  sum:'A reaction-wheel inverted pendulum balanced through physics-based modelling and state feedback instead of heuristic tuning.',
- role:'Mechanical design, modelling, hardware assembly and integration (37% of the work).',team:'Team of three',
+ role:'Mechanical design, modelling, hardware assembly and integration.',team:'',
  res:'Balanced upright and rejected small disturbances on real hardware.',
  problem:['An inverted pendulum is open-loop unstable; the goal was balance from a first-principles model.'],
  process:['Lagrangian dynamics linearized about upright into a state-space model; PD state feedback with gains tuned in MATLAB.','3D-printed frame, flywheel and couplers designed in Fusion 360; Arduino Mega reads a quadrature encoder on interrupts and drives a DC motor through a BTS7960 driver.','Iterated the flywheel from 30% to 100% infill to store more momentum before motor saturation.'],
  outcome:['Stable balance near upright under small disturbances.'],
  lessons:['The heavier flywheel drew more current and burned out the motor driver: next time, a higher-current driver.','Next steps: LQR, a state observer and swing-up control.'],
  tools:['Lagrangian modelling','State feedback','MATLAB','Arduino','Fusion 360'],vid:'',img:'',thumb:'',clip:'',demo:''},
-{id:'synapsense',k:'c9',t:'SynapSense',sub:'Seizure-detection wearable',when:'Fall 2026',ctx:'Real-Time Embedded Systems · team of 3',
+{id:'synapsense',k:'c9',t:'SynapSense',sub:'Seizure-detection wearable',when:'Fall 2026',ctx:'',
  brief:'RTOS wrist wearable that sends seizure alerts and episode durations to a phone over BLE.',
  sum:'A wrist-worn seizure-detection wearable running real-time firmware on a Seeed XIAO nRF52840 Sense.',
- role:'Embedded firmware and hardware.',team:'Team of three',
+ role:'Embedded firmware and hardware.',team:'',
  res:'Raises seizure alerts on the wrist and sends them to a phone over BLE, with a confidence value and episode duration.',
  problem:[],process:['Real-time embedded firmware for a wrist wearable on the XIAO nRF52840 Sense.','Pushes events to a phone over a custom BLE GATT service with notify characteristics: seizure alerts with a confidence value (e.g. "SEIZURE#3 98%") and end-of-episode messages with duration (e.g. "ENDED#4 29s").','Custom 3D-printed wrist enclosure on a standard watch strap.'],outcome:['Working wrist-worn prototype that sends live seizure and episode-end notifications to a phone over Bluetooth Low Energy.'],lessons:[],
  tools:['RTOS','nRF52840','Bluetooth LE','GATT','Wearables','3D printing'],vid:'media/synapsense_wrist.mp4',poster:'media/thumb_synapsense.jpg',vcap:'Simulated seizure-like shaking of the hand, the motion SynapSense detects from the wrist.',thumb:'media/thumb_synapsense.jpg',clip:'',demo:''}
@@ -130,7 +130,7 @@ if(page==='home'){
  let timer;const restart=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show((ri+1)%R.length),6000)};
  dt.forEach((d,k)=>d.addEventListener('click',()=>{show(k);restart()}));show(0);restart();
  $('stats').innerHTML=NUMS.map(([b,s,c])=>`<div class="${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
- $('cards').innerHTML=P.slice(0,4).map(p=>`<a class="card ${p.k}" href="projects.html#${p.id}"><div class="im">${p.clip?`<video src="${esc(p.clip)}" poster="${esc(p.thumb)}" muted loop playsinline preload="none"></video>`:`<img src="${esc(p.thumb)}" alt="" loading="lazy">`}</div><div class="tx"><p class="meta">${esc(p.ctx)}</p><h3><span class="nm">${esc(p.t)}</span>: ${esc(p.sub)}</h3><p>${esc(p.brief)}</p><span class="go">Read the full project →</span></div></a>`).join('');
+ $('cards').innerHTML=P.slice(0,4).map(p=>`<a class="card ${p.k}" href="projects.html#${p.id}"><div class="im">${p.clip?`<video src="${esc(p.clip)}" poster="${esc(p.thumb)}" muted loop playsinline preload="none"></video>`:`<img src="${esc(p.thumb)}" alt="" loading="lazy">`}</div><div class="tx"><p class="meta">${esc(p.ctx||p.when)}</p><h3><span class="nm">${esc(p.t)}</span>: ${esc(p.sub)}</h3><p>${esc(p.brief)}</p><span class="go">Read the full project →</span></div></a>`).join('');
  document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');if(!v)return;c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>v.pause());c.addEventListener('focus',()=>v.play().catch(()=>{}))});
  if(matchMedia('(hover: none)').matches)document.querySelectorAll('.card video').forEach(v=>{v.preload='metadata';v.autoplay=true;v.play().catch(()=>{})});
  $('mini').innerHTML=P.slice(4).map(p=>`<a class="${p.k}" href="projects.html#${p.id}"><h3><span class="nm">${esc(p.t)}</span> →</h3><p>${esc(p.brief)}</p></a>`).join('');
@@ -141,10 +141,10 @@ if(page==='projects'){
  $('jump').innerHTML=P.map(p=>`<a class="${p.k}" href="#${p.id}">${esc(p.t)}</a>`).join('');
  $('plist').innerHTML=P.map(p=>`<article class="pj ${p.k}" id="${p.id}">
   <div class="head"><div>
-   <p class="meta">${esc(p.ctx)} · <span class="keep">${esc(p.when)}</span></p>
+   <p class="meta">${p.ctx?esc(p.ctx)+' · ':''}<span class="keep">${esc(p.when)}</span></p>
    <h2><span class="nm">${esc(p.t)}</span>: ${esc(p.sub)}</h2>
    <p class="sum">${esc(p.sum)}</p>
-   <dl><dt>My role</dt><dd>${esc(p.role)}</dd>${p.team?`<dt>Team</dt><dd>${esc(p.team)}</dd>`:''}</dl>
+   <dl><dt>My role</dt><dd>${esc(p.role)}</dd>${p.team?`<dt>Lab</dt><dd>${esc(p.team)}</dd>`:''}</dl>
    <p class="res">${esc(p.res)}</p>
   </div><figure style="margin:0">${media(p)}</figure></div>
   <div class="body">${list('Problem',p.problem)}${list('What I did',p.process)}${list('Results',p.outcome)}</div>
