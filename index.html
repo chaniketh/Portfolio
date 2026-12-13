@@ -49,6 +49,13 @@ nav a:hover{color:var(--ink-strong)}
 .me{display:flex;align-items:center;gap:16px;margin-bottom:28px}
 .me img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
 .me b{font-size:20px;font-weight:400}
+.rot .rv{position:relative;aspect-ratio:16/10;background:var(--panel);overflow:hidden}
+.rot .rv a{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.rot .rv a.on{opacity:1}
+.rot .rv img{width:100%;height:100%;object-fit:cover;display:block}
+.rot .dots{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;z-index:2}
+.rot .dots button{width:28px;height:4px;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}
+.rot .dots button.on{background:#fff}
 .hero h1{font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:-.04em;margin-bottom:24px}
 .lead{font-size:20px;line-height:1.45;color:var(--ink-2);margin:0 0 28px;max-width:32em}
 .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -67,9 +74,9 @@ nav a:hover{color:var(--ink-strong)}
       <a class="btn" href="https://github.com/chaniketh">GitHub</a>
     </div>
   </div>
-  <figure style="margin:0">
-    <div class="v"><video src="media/worma_land_to_water.mp4" poster="" autoplay muted loop playsinline></video><em>MuJoCo · 3×</em></div>
-    <p class="cap">WorMa: the imitation + PPO policy crawls off the shore and dives, in simulation.</p>
+  <figure style="margin:0" class="rot" aria-label="Project photos">
+    <div class="rv" id="rv"></div>
+    <p class="cap" id="rcap"></p>
   </figure>
 </header>
 
@@ -198,7 +205,7 @@ const P=[
   res:'The physical robot now runs the simulator\'s traveling-wave gait untethered. In simulation, the imitation + PPO policy completes land-to-water 5/5 vs 0/5 for PPO from scratch.',
   pts:['MuJoCo digital twin of the five-link body with land, water and shoreline scenes, buoyancy and ballast-transfer physics, three simulated IMUs and a depth probe (250 Hz physics, 50 Hz control).','One dependency-free traveling-wave gait controller shared by simulator and robot (0.48 rad amplitude, up to 0.8 Hz, 1.15 rad phase lag, polarity flipped between land and water), plus an autonomous mission controller (crawl, shoreline, dive, goal tracking) that reached a 0.30 m-deep goal within 0.37 cm horizontal and 1.45 cm depth.','Behaviour cloning from the mission controller, then PPO fine-tuning on a 39-feature observation with 4-step history; 1.86–1.96 m progress in 55–68 s across 5 seeds.','Incline estimator fusing two WT901 IMUs with servo joint angles: within 1° of true slope on four surfaces (0–20°), where a single raw IMU is off by 30–45°.','Characterised waterproofed Dynamixel XL430s (15 min submerged, no leaks), then migrated to Feetech STS3215 bus servos with my own test, endurance and ID tools (30-min run, 0% comm failures). Built a KiCad IMU shield, 2S LiPo power, and the Arduino UNO Q stack: gait on the Zephyr microcontroller at 50 Hz over 1 Mbaud UART, Xbox control over Bluetooth on the Linux side.','Next: real-robot trials with Bayesian optimisation of the gait, a flat-vs-incline classifier from servo load and current, and calibrating the simulator against the hardware.'],
   note:'Locomotion results are from simulation with an uncalibrated model; hardware results are bench tests.',
-  tags:['MuJoCo','Imitation learning','PPO','State estimation','Zephyr','Arduino UNO Q','KiCad','Bus servos'],demo:'https://drive.google.com/drive/folders/1zTPyrJM6b-zG2gDgKv4wlRKjvHxKPWEd'},
+  tags:['MuJoCo','Imitation learning','PPO','State estimation','Zephyr','Arduino UNO Q','KiCad','Bus servos'],demo:'https://drive.google.com/drive/folders/1zTPyrJM6b-zG2gDgKv4wlRKjvHxKPWEd',vid:'media/worma_land_to_water.mp4',vcap:'MuJoCo: the imitation + PPO policy crawls off the shore and dives (3× speed).'},
  {t:'CIRI: cat-inspired retractable claws with soft hinges',m:'PREMA Lab, CREO · paper submitted to RoboSoft 2027',role:'I built the MuJoCo simulation, the load-cell test rig and data pipeline, and the CPG gait',
   res:'With TPU flexure hinges the robot climbed in 10/10 trials on both substrates vs 2/10 for a rigid PLA claw, crawled 16% faster (3.69 vs 3.18 cm/s), and fully bent needles dropped from 8 to 1 in 15 pull tests.',
   pts:['Hinge model (by my PhD mentor, Daniil Filimonov): the TPU flexure as a planar Kirchhoff rod with Neo-Hookean bending, giving tendon tension and stiffness per hinge geometry. I used its small-deflection stiffness, k = Ewh³/12l, as the claw-joint stiffness in my simulation.','Simulation: a coupled rigid-body and deformable MuJoCo model of the dual-arm climber on a towel membrane (153 vertices, 256 triangles), with compliant, breakable spring–damper needle attachments that slide and detach past force and slip limits. Hinge stiffness comes from that model, so hinge thickness and engagement angle can be swept before printing anything.','Data & testing: a single-claw pull rig. A Dynamixel XC430 pulls a claw-carrying cart across the substrate at 15 mm/s while a 5 kg load cell on an HX711 logs force at 80 Hz. Every trial saves raw samples with angle, material, hinge, outcome and notes, swept from 22.4° to 52.4° in 10° steps, five repetitions per condition, on towel and PU foam.','Load-cell results: towel peaked at 48 N at 32.4°, but 22.4° was chosen for the best force-to-variance trade-off. The TPU hinge gave lower but far more repeatable peak forces that tracked the simulation closely, and it deflected 1.6× more than PLA, absorbing load that otherwise bent the needle.','Gait: an open-loop central pattern generator of four coupled phase oscillators for crawling and an anti-phase climbing cycle that keeps one claw engaged at all times, on an ESP32 with parameters tuned live from a web dashboard over Wi-Fi.'],
@@ -275,6 +282,14 @@ $('plist').innerHTML=P.map((p,i)=>`<article class="p ${PC[i]||'c1'}" id="p${i}">
    ${p.demo?`<a class="btn" href="${esc(p.demo)}">Watch demo videos</a>`:''}</div>
   ${p.vid?`<figure style="margin:0"><div class="v"><video src="${esc(p.vid)}" autoplay muted loop playsinline></video></div>${p.vcap?`<p class="cap">${esc(p.vcap)}</p>`:''}</figure>`:''}
  </div></article>`).join('');
+
+const R=[0,1,2,3,4].map(i=>({th:TH[i],n:SN[i],i}));
+$('rv').innerHTML=R.map((r,k)=>`<a href="#p${r.i}" class="${k?'':'on'}"><img src="media/thumb_${r.th}.jpg" alt="${esc(r.n)}"></a>`).join('')+`<div class="dots">${R.map((r,k)=>`<button type="button" aria-label="Show ${esc(r.n)}" class="${k?'':'on'}"></button>`).join('')}</div>`;
+let ri=0;const slides=[...$('rv').querySelectorAll('a')],dots=[...$('rv').querySelectorAll('.dots button')];
+const show=k=>{ri=k;slides.forEach((x,j)=>x.classList.toggle('on',j===k));dots.forEach((x,j)=>x.classList.toggle('on',j===k));$('rcap').textContent=R[k].n};
+dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);restart()}));
+let timer;const restart=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show((ri+1)%R.length),3500)};
+show(0);restart();
 $('mlist').innerHTML=M.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
 $('xlist').innerHTML=X.map(([h,w,p])=>`<div class="x"><div><h3>${esc(h)}</h3><div class="when">${esc(w)}</div></div><p>${esc(p)}</p></div>`).join('');
 $('slist').innerHTML=S.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
