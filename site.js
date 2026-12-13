@@ -104,7 +104,7 @@ const P=[
  tools:['RTOS','nRF52840','Bluetooth LE','GATT','Wearables','3D printing'],vid:'media/synapsense_wrist.mp4',poster:'media/thumb_synapsense.jpg',vcap:'SynapSense worn on the wrist during movement.',thumb:'media/thumb_synapsense.jpg',clip:'',demo:''}
 ];
 
-const NUMS=[['5/5 vs 0/5','WorMa land-to-water in sim: imitation + PPO vs PPO from scratch','c1'],['10/10','CIRI climbs with soft hinges (rigid claw: 2/10)','c2'],['69% → 16%','Touchline goals conceded per shot attack, trained keeper','c3'],['≈25 Hz','DepthGate UKF tracking and control on one CPU thread','c4'],['±2°','TankBot payload hold at 100 Hz','c5']];
+const NUMS=[['5 of 5','WorMa made it from land into water every time with our learned controller in simulation; the standard approach made it 0 times.','c1'],['10 of 10','climbs succeeded with CIRI’s soft-hinge claw, versus 2 of 10 with a rigid claw.','c2'],['4× fewer goals','let in by Touchline’s AI goalkeeper once we trained it (69% of shots down to 16%).','c3'],['25× a second','DepthGate works out where the robot is and steers it, running on a single laptop processor core.','c4'],['Within 2°','TankBot keeps its payload level while it drives, correcting itself 100 times a second.','c5']];
 
 /* nav state + theme */
 document.querySelectorAll('nav .links a').forEach(a=>{if(a.dataset.p===page)a.setAttribute('aria-current','page')});
