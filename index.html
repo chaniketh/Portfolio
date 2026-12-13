@@ -46,6 +46,9 @@ nav a:hover{color:var(--ink-strong)}
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:64px 24px 56px}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.me img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+.me b{font-size:20px;font-weight:400}
 .hero h1{font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:-.04em;margin-bottom:24px}
 .lead{font-size:20px;line-height:1.45;color:var(--ink-2);margin:0 0 28px;max-width:32em}
 .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -55,7 +58,7 @@ nav a:hover{color:var(--ink-strong)}
 </style>
 <header class="wrap hero">
   <div>
-    <p class="meta">M.S. Mechatronics &amp; Robotics · NYU Tandon · May 2027</p>
+    <div class="me"><img src="media/portrait.jpg" alt="Aniketh Chigullapally" width="88" height="88"><div><b>Aniketh Chigullapally</b><p class="meta" style="margin:4px 0 0">M.S. Mechatronics &amp; Robotics · NYU Tandon · May 2027</p></div></div>
     <h1>I build robots that learn, and the rigs that prove they work.</h1>
     <p class="lead">Graduate researcher at PREMA Lab, CREO. I take a robot from a MuJoCo digital twin through imitation learning with PPO fine-tuning to load-cell test rigs, electronics and firmware on real hardware.</p>
     <div class="btns">
