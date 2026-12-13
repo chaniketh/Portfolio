@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const page=document.body.dataset.page;
 const DRIVE='https://drive.google.com/drive/folders/1ueuAKjAWs-2kzRgnDfTUh5-ZRg0n6YDg';
 
-/* Projects, strongest and most relevant first. Every number comes from the lab summaries, the RoboSoft paper, course reports and slides. */
+/* Projects in display order. Every number comes from the lab summaries, the RoboSoft paper, course reports and slides. */
 const P=[
 {id:'worma',k:'c2',t:'WorMa',sub:'Amphibious worm robot',when:'Sept 2026 – present',ctx:'PREMA Lab, CREO · NYU Tandon · MS project',
  brief:'MuJoCo digital twin, imitation learning with PPO fine-tuning, and a physical robot that now runs the simulator’s gait.',
@@ -41,6 +41,17 @@ const P=[
  lessons:['Within one opponent, switching tactics mid-match didn’t pay.','Drills don’t transfer: the keeper matched the game’s keeper in drills but conceded 0.75 goals per full match.','Rewards get gamed: the keeper hid in the net and attackers kicked the ball out for progress reward until potential-based shaping fixed it.'],
  tools:['PPO','MAPPO','Multi-agent RL','Reward shaping','Python','Google Research Football'],
  vid:'media/mq_touchline.mp4',poster:'media/thumb_touchline.jpg',vcap:'Match footage from training.',clip:'media/mq_touchline.mp4',thumb:'media/thumb_touchline.jpg',demo:''},
+{id:'depthgate',k:'c1',t:'DepthGate',sub:'Depth-gated UKF localization with closed-loop control',when:'Spring 2026',ctx:'ROB-GY 6213 State Estimation · team of 2',
+ brief:'An overhead depth camera tracks a robot with a depth-gated UKF at ≈25 Hz and drives it to goals over Wi-Fi.',
+ sum:'Track a differential-drive robot from a fixed overhead depth camera and drive it to clicked goals. An empty-scene depth baseline plus colour gating cuts 307,200 pixels per frame to a few hundred high-confidence ones, feeding a four-state UKF that closes the loop at about 25 Hz.',
+ role:'Co-built the full system: perception pipeline, UKF, calibration and closed-loop controller.',team:'With Tejas Sriganesh',
+ res:'Converges to sequential goals within an 11 cm tolerance, running end to end at ≈25 Hz on a single CPU thread.',
+ problem:['A fixed overhead camera has to find a small robot among background clutter in every frame, in real time.','An EKF struggles here: ray-casting against the robot gives discontinuous Jacobians right at its silhouette, where the information is.'],
+ process:['Intel RealSense D435 at 110 cm over a 76 × 102 cm workspace; the robot runs an ESP32 UDP server for PWM commands and encoder telemetry.','Stage 1: a per-pixel empty-scene depth baseline gate (3σ) removes 85–95% of pixels in under 1 ms.','Stage 2: ray-cast a cylinder at the predicted state and combine depth and HSV colour into a per-pixel responsibility γ, summarized as a γ-weighted centroid plus heading from the robot’s wedge cut-out.','Four-state UKF (x, y, z, θ) with measurement noise scaled by 1/Σγ, so weak frames count less.','Calibrated the PWM-to-velocity map from trials: 16.325 counts/cm (n = 11) and 132.7°/s yaw rate (n = 10).','Two-phase TURN/DRIVE go-to-pose controller over UDP, extended to follow planned waypoint paths through a maze layout.'],
+ outcome:['≈25 Hz end to end on one laptop CPU thread (≈10 ms capture, ≈12 ms γ field, ≈1 ms UKF).','Reached two sequential goals, 85 cm and 62 cm away, within 11 cm in about 5 s and 6 s.','Stable measurement strength (Σγ around 4,000–5,000) throughout active tracking.'],
+ lessons:['Calibrating yaw with the 20 cm body diameter instead of the 18 cm wheelbase under-estimated yaw rate by 13%; correcting it raised 117.5 to 132.7°/s across the filter and controller.','Next: motion-capture or AprilTag ground truth, a per-pixel UKF update, and an ablation of each gating stage.'],
+ tools:['UKF','Intel RealSense','OpenCV','Python','ESP32','UDP','Calibration'],
+ vid:'media/depthgate_maze.mp4',poster:'media/thumb_depthgate.jpg',vcap:'Overhead camera view: the UKF pose estimate tracks the robot along a planned path (1.5× speed).',clip:'media/depthgate_goal.mp4',thumb:'media/thumb_depthgate.jpg',demo:''},
 {id:'tankbot',k:'c1',t:'TankBot',sub:'All-terrain robot with an onboard LLM',when:'Jan – May 2026',ctx:'Advanced Mechatronics · team of 3',
  brief:'Tracked robot that carries open liquids on a ±2° stabilized platform while a Jetson turns LLM tool calls into motion.',
  sum:'The goal: carry open containers over uneven ground without spilling. I owned the stabilization system, which holds the payload within ±2° at 100 Hz while a Jetson handles LLM-driven commands.',
@@ -137,7 +148,7 @@ if(page==='projects'){
    <p class="res">${esc(p.res)}</p>
   </div><figure style="margin:0">${media(p)}</figure></div>
   <div class="body">${list('Problem',p.problem)}${list('What I did',p.process)}${list('Results',p.outcome)}</div>
-  ${p.lessons.length?`<div class="body" style="grid-template-columns:minmax(0,1fr);margin-top:20px">${list('What I learned and what’s next',p.lessons)}</div>`:''}
+  ${p.lessons.length?`<div class="body" style="grid-template-columns:minmax(0,1fr);margin-top:20px">${list('Engineering insights &amp; next steps',p.lessons)}</div>`:''}
   <div class="foot"><div class="tags">${p.tools.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.demo?`<a class="btn" href="${esc(p.demo)}">Demo videos</a>`:''}</div>
  </article>`).join('');
 }
@@ -150,7 +161,7 @@ if(page==='about'){
  $('xlist').innerHTML=X.map(([h,w,p])=>`<div class="x"><div><h3>${esc(h)}</h3><div class="when">${esc(w)}</div></div><p>${esc(p)}</p></div>`).join('');
  const S=[['Control & estimation','State-space control, pole placement, LQR/LQG, Kalman/EKF/UKF, particle filters, sensor fusion'],['Robot learning & sim','PPO, imitation learning, PyTorch, Stable-Baselines3, Gymnasium, MuJoCo, CoppeliaSim, MATLAB/Simulink'],['Robotics & perception','ROS, SLAM, LiDAR, OpenCV, Intel RealSense, kinematics & dynamics'],['Data & testing','Sensor logging and synchronisation, load cells (HX711), IMU calibration and fusion, endurance and reliability testing'],['Hardware & embedded','Jetson Orin, Raspberry Pi, ESP32, STM32, Arduino, Dynamixel, IMUs, I2C/SPI/UART, AVR registers'],['Software & mechanical','Python, C++, C, MATLAB, Git, Linux, Docker, FastAPI, SolidWorks, Fusion 360, FDM 3D printing']];
  $('slist').innerHTML=S.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
- const M=[['UKF robot tracking','Overhead RealSense camera tracking a differential-drive ESP32 robot with a UKF and a two-stage depth + colour measurement model.'],['EnKF visual-inertial navigation','Ensemble Kalman filter for visual-inertial navigation with an Intel RealSense depth camera.'],['Manta-ray swimming robot','ESP32-WROVER with two servo-driven fins, MPU-6050 and GPS; WASD control over WebSocket and a live MJPEG camera stream.'],['Dronelivery quadcopter','S500 quadcopter flying autonomous GPS waypoints.'],['Holonomic person-follower','Three-wheeled omnidirectional robot: Arduino + Propeller + Jetson Nano with OpenCV tracking.']];
+ const M=[['EnKF visual-inertial navigation','Ensemble Kalman filter for visual-inertial navigation with an Intel RealSense depth camera.'],['Manta-ray swimming robot','ESP32-WROVER with two servo-driven fins, MPU-6050 and GPS; WASD control over WebSocket and a live MJPEG camera stream.'],['Dronelivery quadcopter','S500 quadcopter flying autonomous GPS waypoints.'],['Holonomic person-follower','Three-wheeled omnidirectional robot: Arduino + Propeller + Jetson Nano with OpenCV tracking.']];
  $('mlist').innerHTML=M.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
 }
 
