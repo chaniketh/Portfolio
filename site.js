@@ -96,12 +96,12 @@ const P=[
  lessons:['The heavier flywheel drew more current and burned out the motor driver: next time, a higher-current driver.','Next steps: LQR, a state observer and swing-up control.'],
  tools:['Lagrangian modelling','State feedback','MATLAB','Arduino','Fusion 360'],vid:'',img:'',thumb:'',clip:'',demo:''},
 {id:'synapsense',k:'c9',t:'SynapSense',sub:'Seizure-detection wearable',when:'Fall 2026',ctx:'Real-Time Embedded Systems · team of 3',
- brief:'RTOS wrist wearable on a XIAO nRF52840 Sense in a 3D-printed enclosure.',
+ brief:'RTOS wrist wearable that sends seizure alerts and episode durations to a phone over BLE.',
  sum:'A wrist-worn seizure-detection wearable running real-time firmware on a Seeed XIAO nRF52840 Sense.',
  role:'Embedded firmware and hardware.',team:'Team of three',
- res:'RTOS firmware on the XIAO nRF52840 Sense in a custom 3D-printed enclosure.',
- problem:[],process:['Real-time embedded firmware for a wrist wearable.','3D-printed wrist enclosure housing the board.'],outcome:[],lessons:[],
- tools:['RTOS','nRF52840','Wearables','3D printing'],vid:'',img:'',thumb:'',clip:'',demo:''}
+ res:'Raises seizure alerts on the wrist and sends them to a phone over BLE, with a confidence value and episode duration.',
+ problem:[],process:['Real-time embedded firmware for a wrist wearable on the XIAO nRF52840 Sense.','Pushes events to a phone over a custom BLE GATT service with notify characteristics: seizure alerts with a confidence value (e.g. "SEIZURE#3 98%") and end-of-episode messages with duration (e.g. "ENDED#4 29s").','Custom 3D-printed wrist enclosure on a standard watch strap.'],outcome:['Working wrist-worn prototype that sends live seizure and episode-end notifications to a phone over Bluetooth Low Energy.'],lessons:[],
+ tools:['RTOS','nRF52840','Bluetooth LE','GATT','Wearables','3D printing'],vid:'media/synapsense_wrist.mp4',poster:'media/thumb_synapsense.jpg',vcap:'SynapSense worn on the wrist during movement.',thumb:'media/thumb_synapsense.jpg',clip:'',demo:''}
 ];
 
 const NUMS=[['5/5 vs 0/5','WorMa land-to-water in sim: imitation + PPO vs PPO from scratch','c1'],['10/10','CIRI climbs with soft hinges (rigid claw: 2/10)','c2'],['69% → 16%','Touchline goals conceded per shot attack, trained keeper','c3'],['≈25 Hz','DepthGate UKF tracking and control on one CPU thread','c4'],['±2°','TankBot payload hold at 100 Hz','c5']];
@@ -130,10 +130,10 @@ if(page==='home'){
  let timer;const restart=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show((ri+1)%R.length),6000)};
  dt.forEach((d,k)=>d.addEventListener('click',()=>{show(k);restart()}));show(0);restart();
  $('stats').innerHTML=NUMS.map(([b,s,c])=>`<div class="${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
- $('cards').innerHTML=P.slice(0,4).map(p=>`<a class="card ${p.k}" href="projects.html#${p.id}"><div class="im">${p.clip?`<video src="${esc(p.clip)}" poster="${esc(p.thumb)}" muted loop playsinline preload="none"></video>`:`<img src="${esc(p.thumb)}" alt="" loading="lazy">`}</div><div class="tx"><p class="meta">${esc(p.ctx)}</p><h3>${esc(p.t)}: ${esc(p.sub)}</h3><p>${esc(p.brief)}</p><span class="go">Read the full project →</span></div></a>`).join('');
+ $('cards').innerHTML=P.slice(0,4).map(p=>`<a class="card ${p.k}" href="projects.html#${p.id}"><div class="im">${p.clip?`<video src="${esc(p.clip)}" poster="${esc(p.thumb)}" muted loop playsinline preload="none"></video>`:`<img src="${esc(p.thumb)}" alt="" loading="lazy">`}</div><div class="tx"><p class="meta">${esc(p.ctx)}</p><h3><span class="nm">${esc(p.t)}</span>: ${esc(p.sub)}</h3><p>${esc(p.brief)}</p><span class="go">Read the full project →</span></div></a>`).join('');
  document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');if(!v)return;c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>v.pause());c.addEventListener('focus',()=>v.play().catch(()=>{}))});
  if(matchMedia('(hover: none)').matches)document.querySelectorAll('.card video').forEach(v=>{v.preload='metadata';v.autoplay=true;v.play().catch(()=>{})});
- $('mini').innerHTML=P.slice(4).map(p=>`<a class="${p.k}" href="projects.html#${p.id}"><h3>${esc(p.t)} →</h3><p>${esc(p.brief)}</p></a>`).join('');
+ $('mini').innerHTML=P.slice(4).map(p=>`<a class="${p.k}" href="projects.html#${p.id}"><h3><span class="nm">${esc(p.t)}</span> →</h3><p>${esc(p.brief)}</p></a>`).join('');
 }
 
 /* PROJECTS: detailed, one section per project */
@@ -142,7 +142,7 @@ if(page==='projects'){
  $('plist').innerHTML=P.map(p=>`<article class="pj ${p.k}" id="${p.id}">
   <div class="head"><div>
    <p class="meta">${esc(p.ctx)} · <span class="keep">${esc(p.when)}</span></p>
-   <h2>${esc(p.t)}: ${esc(p.sub)}</h2>
+   <h2><span class="nm">${esc(p.t)}</span>: ${esc(p.sub)}</h2>
    <p class="sum">${esc(p.sum)}</p>
    <dl><dt>My role</dt><dd>${esc(p.role)}</dd>${p.team?`<dt>Team</dt><dd>${esc(p.team)}</dd>`:''}</dl>
    <p class="res">${esc(p.res)}</p>
