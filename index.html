@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aniketh Chigullapally – Robotics Portfolio</title>
+<meta name="claude:search" content="A one-page robotics engineering portfolio for a graduate student. It shows featured robot projects with full-sentence result headlines, looping simulation clips, key numbers, experience, skills and contact details. Dark presentation-style page with a bright theme toggle. Also called a personal website, project portfolio or CV page.">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('pf-theme')}catch(e){}
+var r=document.documentElement;if(t&&!r.getAttribute('data-theme'))r.setAttribute('data-theme',t)})();
+</script>
+<style>
+:root{--bg:#050505;--panel:#0d0d0d;--media:#111;--ink-strong:#fff;--ink:#f2f2f2;--ink-2:#c4c4c4;--ink-3:#8c8c8c;--ink-4:#6e6e6e;--rule:#2e2e2e;--c1:#6b6b6b;--c2:#338ced;--c3:#e76624;--c4:#00a888;color-scheme:dark}
+:root[data-theme=light]{--bg:#f5f5f5;--panel:#fff;--media:#222;--ink-strong:#000;--ink:#141414;--ink-2:#3d3d3d;--ink-3:#666;--ink-4:#767676;--rule:#d4d4d4;--c1:#858585;--c2:#257de0;--c3:#e0601f;--c4:#00957a;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:300;margin:0;text-wrap:balance;color:var(--ink-strong)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--ink-4)}
+b{font-weight:500;color:var(--ink-strong)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.meta{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
+.keep{text-transform:none}
+section{padding:64px 0;border-top:1px solid var(--rule)}
+section>.wrap>h2{font-size:clamp(30px,4vw,44px);line-height:1.06;letter-spacing:-.03em;margin-bottom:36px;max-width:22em}
+.v{position:relative;overflow:hidden;background:var(--media)}
+.v video{display:block;width:100%;height:auto}
+.v em{position:absolute;top:10px;right:10px;font-style:normal;font-size:12px;letter-spacing:.06em;color:#e6e6e6;background:rgba(0,0,0,.55);padding:4px 8px 3px}
+.cap{font-size:14px;color:var(--ink-3);margin:10px 0 0}
+.c1{--k:var(--c1)}.c2{--k:var(--c2)}.c3{--k:var(--c3)}.c4{--k:var(--c4)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:56px;overflow-x:auto}
+nav b{font-weight:400;margin-right:auto;white-space:nowrap;letter-spacing:-.01em}
+nav a{text-decoration:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+nav a:hover{color:var(--ink-strong)}
+#theme{font:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:none;color:var(--ink-2);border:1px solid var(--rule);min-height:36px;padding:0 12px;cursor:pointer}
+#theme:focus-visible,.btn:focus-visible{outline:2px solid var(--c2);outline-offset:2px}
+</style>
+<nav><div class="wrap"><b>Aniketh Chigullapally</b><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch dark or bright theme">Bright</button></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:64px 24px 56px}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:-.04em;margin-bottom:24px}
+.lead{font-size:20px;line-height:1.45;color:var(--ink-2);margin:0 0 28px;max-width:32em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;white-space:nowrap;min-height:44px;padding:0 18px;border:1px solid var(--ink-3);text-decoration:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-strong)}
+.btn.p{background:var(--ink-strong);color:var(--bg);border-color:var(--ink-strong)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:32px}}
+</style>
+<header class="wrap hero">
+  <div>
+    <p class="meta">M.S. Mechatronics &amp; Robotics · NYU Tandon · May 2027</p>
+    <h1>I build robots that learn, and the rigs that prove they work.</h1>
+    <p class="lead">Graduate researcher at PREMA Lab, CREO. I take a robot from a MuJoCo digital twin through imitation learning with PPO fine-tuning to load-cell test rigs, electronics and firmware on real hardware.</p>
+    <div class="btns">
+      <a class="btn p" href="#projects">See projects</a>
+      <a class="btn" href="https://drive.google.com/drive/folders/1ueuAKjAWs-2kzRgnDfTUh5-ZRg0n6YDg">All demo videos</a>
+      <a class="btn" href="https://github.com/chaniketh">GitHub</a>
+    </div>
+  </div>
+  <figure style="margin:0">
+    <div class="v"><video src="media/worma_land_to_water.mp4" poster="" autoplay muted loop playsinline></video><em>MuJoCo · 3×</em></div>
+    <p class="cap">WorMa: the imitation + PPO policy crawls off the shore and dives, in simulation.</p>
+  </figure>
+</header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--rule)}
+.stats div{padding:26px 24px;border-right:1px solid var(--rule)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-weight:300;font-size:clamp(28px,3.2vw,40px);line-height:1;letter-spacing:-.03em;white-space:nowrap;color:var(--k,var(--ink-strong));margin-bottom:10px}
+.stats span{font-size:15px;color:var(--ink-3)}
+</style>
+<div class="stats" id="stats"></div>
+
+<style>
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 40px}
+.fit div{border-top:4px solid var(--k);padding-top:18px}
+.fit h3{font-size:22px;letter-spacing:-.01em;margin-bottom:8px}
+.fit p{margin:0;color:var(--ink-2);font-size:16px}
+</style>
+<section><div class="wrap">
+  <p class="meta">Focus</p>
+  <h2>Four things I do on every project.</h2>
+  <div class="fit" id="flist"></div>
+</div></section>
+
+<style>
+.proj{display:grid;gap:0}
+.p{border-top:4px solid var(--k);padding:30px 0 52px}
+.p .meta{margin-bottom:10px}
+.p h3{font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.02em;max-width:30em;margin-bottom:14px}
+.p .role{font-size:16px;color:var(--ink-2);margin:0 0 22px}
+.p .body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+.p .body.solo{grid-template-columns:minmax(0,1fr)}
+.p ul{margin:0;padding:0;list-style:none}
+.p li{padding:12px 0;border-top:1px solid var(--rule);color:var(--ink-2);font-size:16px}
+.p .note{font-size:14px;color:var(--ink-4);margin:12px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}
+.tags span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.p .btn{margin-top:20px}
+@media(max-width:860px){.p .body{grid-template-columns:1fr}}
+</style>
+<section id="projects"><div class="wrap">
+  <p class="meta">Projects</p>
+  <h2>Seven projects, from learned locomotion to embedded wearables.</h2>
+  <div class="proj" id="plist"></div>
+</div></section>
+
+<style>
+.kw{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px;margin:0;padding:0;list-style:none}
+.kw li{padding:16px 0 18px;border-top:1px solid var(--rule)}
+.kw h3{font-size:19px;margin-bottom:6px}
+.kw p{margin:0;color:var(--ink-3);font-size:15px}
+</style>
+<section><div class="wrap">
+  <p class="meta">Other builds</p>
+  <h2>Smaller projects that taught me the hardware side.</h2>
+  <ul class="kw" id="mlist"></ul>
+</div></section>
+
+<style>
+.x{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;border-top:1px solid var(--rule);padding:18px 0}
+.x h3{font-size:19px}
+.x .when{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.x p{margin:0;color:var(--ink-2)}
+@media(max-width:700px){.x{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="experience"><div class="wrap">
+  <p class="meta">Experience &amp; education</p>
+  <h2>Research, teaching and an engineering internship.</h2>
+  <div id="xlist"></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <p class="meta">Skills</p>
+  <h2>Tools I use from simulation to solder.</h2>
+  <ul class="kw" id="slist"></ul>
+</div></section>
+
+<style>
+.contact .row{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:18px;margin-top:8px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);padding:22px 24px;max-width:1240px;margin:0 auto;border-top:1px solid var(--rule)}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+  <p class="meta">Contact</p>
+  <h2>I'm looking for a Spring 2027 robotics internship or co-op, and full-time roles from May 2027.</h2>
+  <div class="row">
+    <span>Email: <a href="mailto:ac12281@nyu.edu">ac12281@nyu.edu</a></span>
+    <a href="https://www.linkedin.com/in/aniketh-chigullapally">linkedin.com/in/aniketh-chigullapally</a>
+    <a href="https://github.com/chaniketh">github.com/chaniketh</a>
+    <span>New York, NY</span>
+  </div>
+</div></section>
+<footer><span>Aniketh Chigullapally · Robotics portfolio</span><span>Press T for dark / bright</span></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const stats=[
+ ['5/5 vs 0/5','WorMa land-to-water in sim: imitation + PPO vs PPO from scratch'],
+ ['10/10','CIRI climbs with soft-hinge claws (rigid claw: 2/10)'],
+ ['8 → 1','CIRI fully bent needles in 15 pull tests, rigid vs soft hinge'],
+ ['±2°','TankBot payload attitude hold at 100 Hz'],
+ ['<1°','WorMa slope estimate from two fused IMUs (single IMU: 30–45° off)']
+];
+
+const F=[
+ ['Robot learning','Behaviour cloning from a scripted expert, then PPO fine-tuning (WorMa); multi-agent PPO/MAPPO with a learned manager (Touchline); reward design against reward hacking.'],
+ ['Data acquisition & testing','Load-cell pull rig (80 Hz) sweeping angle, hinge and substrate with five repeats per condition, validated against simulation (CIRI); servo endurance and waterproofing tests; live IMU telemetry.'],
+ ['Hardware & system integration','Jetson + dedicated MCUs, bus servos over UART, Arduino UNO Q with Zephyr, KiCad IMU shield, 3D-printed mechanisms.'],
+ ['Simulation & validation','MuJoCo digital twins with contact, buoyancy and deformable substrates, checked against measured forces and hardware runs.']
+];
+
+const P=[
+ {t:'WorMa: amphibious worm robot',m:'PREMA Lab, CREO · NYU Tandon · MS project · Sept 2026 – present',role:'I own it end to end: digital twin, controllers, learning, electronics, hardware',
+  res:'The physical robot now runs the simulator\'s traveling-wave gait untethered. In simulation, the imitation + PPO policy completes land-to-water 5/5 vs 0/5 for PPO from scratch.',
+  pts:['MuJoCo digital twin of the five-link body with land, water and shoreline scenes, buoyancy and ballast-transfer physics, three simulated IMUs and a depth probe (250 Hz physics, 50 Hz control).','One dependency-free traveling-wave gait controller shared by simulator and robot (0.48 rad amplitude, up to 0.8 Hz, 1.15 rad phase lag, polarity flipped between land and water), plus an autonomous mission controller (crawl, shoreline, dive, goal tracking) that reached a 0.30 m-deep goal within 0.37 cm horizontal and 1.45 cm depth.','Behaviour cloning from the mission controller, then PPO fine-tuning on a 39-feature observation with 4-step history; 1.86–1.96 m progress in 55–68 s across 5 seeds.','Incline estimator fusing two WT901 IMUs with servo joint angles: within 1° of true slope on four surfaces (0–20°), where a single raw IMU is off by 30–45°.','Characterised waterproofed Dynamixel XL430s (15 min submerged, no leaks), then migrated to Feetech STS3215 bus servos with my own test, endurance and ID tools (30-min run, 0% comm failures). Built a KiCad IMU shield, 2S LiPo power, and the Arduino UNO Q stack: gait on the Zephyr microcontroller at 50 Hz over 1 Mbaud UART, Xbox control over Bluetooth on the Linux side.','Next: real-robot trials with Bayesian optimisation of the gait, a flat-vs-incline classifier from servo load and current, and calibrating the simulator against the hardware.'],
+  note:'Locomotion results are from simulation with an uncalibrated model; hardware results are bench tests.',
+  tags:['MuJoCo','Imitation learning','PPO','State estimation','Zephyr','Arduino UNO Q','KiCad','Bus servos'],demo:'https://drive.google.com/drive/folders/1zTPyrJM6b-zG2gDgKv4wlRKjvHxKPWEd'},
+ {t:'CIRI: cat-inspired retractable claws with soft hinges',m:'PREMA Lab, CREO · paper submitted to RoboSoft 2027',role:'I built the MuJoCo simulation, the load-cell test rig and data pipeline, and the CPG gait',
+  res:'With TPU flexure hinges the robot climbed in 10/10 trials on both substrates vs 2/10 for a rigid PLA claw, crawled 16% faster (3.69 vs 3.18 cm/s), and fully bent needles dropped from 8 to 1 in 15 pull tests.',
+  pts:['Hinge model (by my PhD mentor, Daniil Filimonov): the TPU flexure as a planar Kirchhoff rod with Neo-Hookean bending, giving tendon tension and stiffness per hinge geometry. I used its small-deflection stiffness, k = Ewh³/12l, as the claw-joint stiffness in my simulation.','Simulation: a coupled rigid-body and deformable MuJoCo model of the dual-arm climber on a towel membrane (153 vertices, 256 triangles), with compliant, breakable spring–damper needle attachments that slide and detach past force and slip limits. Hinge stiffness comes from that model, so hinge thickness and engagement angle can be swept before printing anything.','Data & testing: a single-claw pull rig. A Dynamixel XC430 pulls a claw-carrying cart across the substrate at 15 mm/s while a 5 kg load cell on an HX711 logs force at 80 Hz. Every trial saves raw samples with angle, material, hinge, outcome and notes, swept from 22.4° to 52.4° in 10° steps, five repetitions per condition, on towel and PU foam.','Load-cell results: towel peaked at 48 N at 32.4°, but 22.4° was chosen for the best force-to-variance trade-off. The TPU hinge gave lower but far more repeatable peak forces that tracked the simulation closely, and it deflected 1.6× more than PLA, absorbing load that otherwise bent the needle.','Gait: an open-loop central pattern generator of four coupled phase oscillators for crawling and an anti-phase climbing cycle that keeps one claw engaged at all times, on an ESP32 with parameters tuned live from a web dashboard over Wi-Fi.'],
+  tags:['MuJoCo','Deformable contact','HX711 load cell','Dynamixel','Data logging','CPG','ESP32','TPU flexures'],demo:'https://drive.google.com/drive/folders/1iXYajJVCxqCgrLHQqBPgp3xgPJ02CE6V',vid:'media/ciri_robot_vs_mujoco.mp4',vcap:'Left: the robot on towel (1.8× speed). Right: the MuJoCo simulation of the same climb (6× simulated time).'},
+ {t:'Touchline: hierarchical multi-agent RL for football',m:'ROB-GY 6323 Reinforcement Learning · Fall 2026 · team of 5',role:'My part: the manager agent that directs the team',
+  res:'Trained goalkeeper cut goals conceded on shots from 69% to 16% per attack, beating the game\'s built-in keeper (19%).',
+  pts:['I built the manager: the top-level agent that reads the score, clock and opponent and changes tactics and per-player duties (press, mark, hold the line, give width, run in behind) about every 10 s, so every player\'s behaviour runs through its instructions.','Below the manager, ten outfield players share one MAPPO policy (centralised critic, decentralised execution) and the goalkeeper has its own network, all trained with PPO in full 11 v 11 matches.','Patched Google Research Football fork: more realistic ball physics, agent-controlled kick power and player archetypes, every patch switchable and tested against the upstream engine.','Iterated the keeper reward through three versions to stop reward hacking (hiding in the net); v3 cut goals from crosses from 22% to 13%. Potential-based shaping fixed attackers gaming progress rewards.'],
+  tags:['PPO','MAPPO','Multi-agent RL','Reward shaping','Python','Google Research Football'],demo:''},
+ {t:'TankBot: internet-controlled robot with onboard LLM',m:'Advanced Mechatronics · Jan – May 2026 · team of 3',role:'I owned the stabilization controller and plant model',
+  res:'Two-axis payload held within ±2° at 100 Hz.',
+  pts:['Three-tier architecture: Jetson Orin (NixOS) for host-side inference, an Arduino Mega for drive and an Arduino Uno for payload stabilization.','Dockerized FastAPI/WebSocket server maps Llama 3.1 tool calls (Ollama) to motor commands; WireGuard-tunnelled public gateway.','Modelled the payload as an inverted pendulum on a moving cart (Lagrangian mechanics); switched from PID to pole-placement state feedback after IMU data showed poor disturbance rejection, with complementary-filter IMU fusion.'],
+  tags:['Jetson Orin','Pole placement','FastAPI','Docker','Ollama','WireGuard'],demo:'https://drive.google.com/drive/folders/1Uf6yE9DsoBVAA865nZWGS0uQL8QfFuZo'},
+ {t:'Autonomous SLAM NavBot',m:'Jan 2026',role:'Solo build',
+  res:'Stable localization across multi-room tests on an untethered robot.',
+  pts:['Untethered ROS mobile robot on a Raspberry Pi with an RPLidar A1 running onboard 2D LiDAR SLAM for occupancy-grid mapping and pose estimation.','Compared two SLAM implementation approaches and tuned scan matching and update rates to stabilize localization.'],
+  tags:['ROS','SLAM','LiDAR','Raspberry Pi','Python'],demo:'https://drive.google.com/drive/folders/1JPw3qK_kJx8BKVam19Gwxmf4KVOUL4sy'},
+ {t:'Self-balancing reaction-wheel inverted pendulum',m:'ROB-GY 5103 Mechatronics · Fall 2025 · team of 3',role:'I led mechanical design, modelling, hardware assembly and integration',
+  res:'Balanced upright and rejected small disturbances on real hardware.',
+  pts:['Derived the dynamics with Lagrangian mechanics, linearized about upright into a state-space model, and designed PD state feedback with gains tuned in MATLAB simulation.','Designed the 3D-printed frame, flywheel and couplers in Fusion 360; Arduino Mega reads a quadrature encoder on interrupts and drives a DC motor through a BTS7960 driver with output saturation.','Iterated the flywheel from 30% to 100% infill to store more momentum before motor saturation, and traced a driver failure to the added current draw.'],
+  tags:['Lagrangian modelling','State feedback','MATLAB','Arduino','Fusion 360'],demo:''},
+ {t:'SynapSense: seizure-detection wearable',m:'Real-Time Embedded Systems · Fall 2026 · team of 3',role:'Embedded firmware and hardware',
+  res:'Wrist-worn RTOS device on a XIAO nRF52840 Sense in a custom 3D-printed enclosure.',
+  pts:['Real-time embedded firmware for a wrist wearable built on the Seeed XIAO nRF52840 Sense.','3D-printed wrist enclosure housing the board.'],
+  tags:['RTOS','nRF52840','Wearables','3D printing'],demo:''}
+];
+
+const M=[
+ ['Manta-ray swimming robot','ESP32-WROVER with two servo-driven fins, MPU-6050 and GPS. WASD control over WebSocket and a live MJPEG camera stream.'],
+ ['UKF robot tracking','Overhead RealSense camera tracking a differential-drive ESP32 robot with a UKF and a two-stage depth + colour measurement model.'],
+ ['Smart insole','Working prototype that produces real-time plantar pressure maps and distinguishes walking from standing.'],
+ ['Dronelivery quadcopter','S500 quadcopter flying autonomous GPS waypoints.'],
+ ['Holonomic person-follower','Three-wheeled omnidirectional robot: Arduino + Propeller + Jetson Nano with OpenCV tracking.']
+];
+
+const X=[
+ ['Graduate Researcher, PREMA Lab (CREO), NYU Tandon','Sept 2026 – present','PI: Prof. Nana Obayashi. WorMa and CIRI, above.'],
+ ['Teaching Assistant, Measurement Systems Lab (ME-UY2511)','Oct 2026 – present','Build and run undergraduate experiments on sensing, instrumentation and data acquisition.'],
+ ['Robotics & Mechatronics Instructor, NYU K12 STEM','Summer 2026','Taught microcontroller fundamentals and automation to high-school students.'],
+ ['Software Engineering Intern, Bostonlogix','Aug – Dec 2023','Automated data migration pipelines in Python, SQL and MongoSH, cutting manual data handling by an estimated 60%.'],
+ ['M.S. Mechatronics & Robotics Engineering, NYU Tandon','Aug 2025 – May 2027','Robot Perception, Reinforcement Learning, State Estimation, Localization & Navigation, Kinematics & Dynamics, Advanced Mechatronics.'],
+ ['B.Tech. Computer Science (AI & Robotics), VIT','2021 – 2025','Machine Learning for Robotics, Robot Simulations, Embedded Systems.']
+];
+
+const S=[
+ ['Control & estimation','State-space control, pole placement, LQR/LQG, Kalman/EKF/UKF, particle filters, sensor fusion'],
+ ['Robot learning & sim','PPO, imitation learning, PyTorch, Stable-Baselines3, Gymnasium, MuJoCo, CoppeliaSim, MATLAB/Simulink'],
+ ['Robotics & perception','ROS, SLAM, LiDAR, OpenCV, Intel RealSense depth camera, kinematics & dynamics'],
+ ['Data & testing','Sensor logging and synchronisation, load cells (HX711), IMU calibration and fusion, endurance and reliability testing'],
+ ['Hardware & embedded','Jetson Orin, Raspberry Pi, ESP32, STM32, Arduino, Dynamixel, IMUs, load cells, I2C/SPI/UART, AVR registers'],
+ ['Software & tools','Python, C++, C, MATLAB, Git, Linux, Docker, FastAPI, WebSockets, PlatformIO'],
+ ['Mechanical','SolidWorks, FDM 3D printing, LTSpice']
+];
+
+const SC=['c2','c3','c3','c1','c2'];
+$('stats').innerHTML=stats.map(([b,s],i)=>`<div class="${SC[i]||'c1'}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+const FC=['c2','c3','c4','c1'];
+$('flist').innerHTML=F.map(([h,p],i)=>`<div class="${FC[i]}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+const PC=['c2','c3','c4','c1','c1','c1','c1'];
+$('plist').innerHTML=P.map((p,i)=>`<article class="p ${PC[i]||'c1'}">
+ <p class="meta">${esc(p.t)} · <span class="keep">${esc(p.m)}</span></p>
+ <h3>${esc(p.res)}</h3>
+ <p class="role">${esc(p.role)}</p>
+ <div class="body ${p.vid?'':'solo'}">
+  <div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
+   <div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+   ${p.demo?`<a class="btn" href="${esc(p.demo)}">Watch demo videos</a>`:''}</div>
+  ${p.vid?`<figure style="margin:0"><div class="v"><video src="${esc(p.vid)}" autoplay muted loop playsinline></video></div>${p.vcap?`<p class="cap">${esc(p.vcap)}</p>`:''}</figure>`:''}
+ </div></article>`).join('');
+$('mlist').innerHTML=M.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
+$('xlist').innerHTML=X.map(([h,w,p])=>`<div class="x"><div><h3>${esc(h)}</h3><div class="when">${esc(w)}</div></div><p>${esc(p)}</p></div>`).join('');
+$('slist').innerHTML=S.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
+const r=document.documentElement,btn=$('theme');
+const cur=()=>r.getAttribute('data-theme')==='light'?'light':'dark';
+const label=()=>{btn.textContent=cur()==='light'?'Dark':'Bright'};
+const flip=()=>{const t=cur()==='light'?'dark':'light';r.setAttribute('data-theme',t);try{localStorage.setItem('pf-theme',t)}catch(e){}label()};
+btn.addEventListener('click',flip);
+document.addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!e.ctrlKey&&!e.metaKey&&!/input|textarea/i.test(e.target.tagName))flip()});
+label();
+}
+</script>
+</body>
+</html>
