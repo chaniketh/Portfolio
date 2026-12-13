@@ -49,7 +49,7 @@ nav a:hover{color:var(--ink-strong)}
 .hero h1{font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:-.04em;margin-bottom:24px}
 .lead{font-size:20px;line-height:1.45;color:var(--ink-2);margin:0 0 28px;max-width:32em}
 .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{display:inline-flex;align-items:center;white-space:nowrap;min-height:44px;padding:0 18px;border:1px solid var(--ink-3);text-decoration:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-strong)}
+.btn{flex:none;display:inline-flex;align-items:center;white-space:nowrap;min-height:44px;padding:0 18px;border:1px solid var(--ink-3);text-decoration:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-strong)}
 .btn.p{background:var(--ink-strong);color:var(--bg);border-color:var(--ink-strong)}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:32px}}
 </style>
@@ -70,6 +70,17 @@ nav a:hover{color:var(--ink-strong)}
   </figure>
 </header>
 
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:0 24px 48px}
+.strip a{display:block;text-decoration:none;color:var(--ink-2);border-top:3px solid var(--k)}
+.strip .im{aspect-ratio:16/10;background:var(--panel);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip .im span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4)}
+.strip b{display:block;font-weight:400;font-size:14px;color:var(--ink-strong);margin-top:8px}
+.strip a:hover b{text-decoration:underline}
+</style>
+<div class="wrap strip" id="strip"></div>
 <style>
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--rule)}
 .stats div{padding:26px 24px;border-right:1px solid var(--rule)}
@@ -109,7 +120,7 @@ nav a:hover{color:var(--ink-strong)}
 </style>
 <section id="projects"><div class="wrap">
   <p class="meta">Projects</p>
-  <h2>Seven projects, from learned locomotion to embedded wearables.</h2>
+  <h2>Eight projects, from learned locomotion to embedded wearables.</h2>
   <div class="proj" id="plist"></div>
 </div></section>
 
@@ -205,6 +216,11 @@ const P=[
   res:'Balanced upright and rejected small disturbances on real hardware.',
   pts:['Derived the dynamics with Lagrangian mechanics, linearized about upright into a state-space model, and designed PD state feedback with gains tuned in MATLAB simulation.','Designed the 3D-printed frame, flywheel and couplers in Fusion 360; Arduino Mega reads a quadrature encoder on interrupts and drives a DC motor through a BTS7960 driver with output saturation.','Iterated the flywheel from 30% to 100% infill to store more momentum before motor saturation, and traced a driver failure to the added current draw.'],
   tags:['Lagrangian modelling','State feedback','MATLAB','Arduino','Fusion 360'],demo:''},
+ {t:'VELA: plantar-pressure smart insole',m:'Hardware prototype · 2026',role:'Sensor build, firmware and live viewer',
+  res:'A 16-sensel insole streams a live plantar-pressure heat map to the browser, with an early walking-versus-standing classifier.',
+  pts:['16-sensel Velostat insole on a flex PCB, read through a CD74HC4067 analog multiplexer by a Seeed XIAO ESP32-C6 that streams all 16 channels over serial in fixed sensel order.','Browser heat-map viewer over Web Serial: zeroes itself at rest, with auto scale, smoothing, deadband, CSV recording, log replay and a demo mode.','Python tool that renders static heat maps from saved logs, used alongside the walk/stand classification work.'],
+  note:'The map shows conductance rise above rest (µS), not yet calibrated force.',
+  tags:['ESP32-C6','Analog mux','Flex PCB','Velostat','Web Serial','Python'],demo:''},
  {t:'SynapSense: seizure-detection wearable',m:'Real-Time Embedded Systems · Fall 2026 · team of 3',role:'Embedded firmware and hardware',
   res:'Wrist-worn RTOS device on a XIAO nRF52840 Sense in a custom 3D-printed enclosure.',
   pts:['Real-time embedded firmware for a wrist wearable built on the Seeed XIAO nRF52840 Sense.','3D-printed wrist enclosure housing the board.'],
@@ -214,7 +230,6 @@ const P=[
 const M=[
  ['Manta-ray swimming robot','ESP32-WROVER with two servo-driven fins, MPU-6050 and GPS. WASD control over WebSocket and a live MJPEG camera stream.'],
  ['UKF robot tracking','Overhead RealSense camera tracking a differential-drive ESP32 robot with a UKF and a two-stage depth + colour measurement model.'],
- ['Smart insole','Working prototype that produces real-time plantar pressure maps and distinguishes walking from standing.'],
  ['Dronelivery quadcopter','S500 quadcopter flying autonomous GPS waypoints.'],
  ['Holonomic person-follower','Three-wheeled omnidirectional robot: Arduino + Propeller + Jetson Nano with OpenCV tracking.']
 ];
@@ -242,8 +257,11 @@ const SC=['c2','c3','c3','c1','c2'];
 $('stats').innerHTML=stats.map(([b,s],i)=>`<div class="${SC[i]||'c1'}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 const FC=['c2','c3','c4','c1'];
 $('flist').innerHTML=F.map(([h,p],i)=>`<div class="${FC[i]}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
-const PC=['c2','c3','c4','c1','c1','c1','c1'];
-$('plist').innerHTML=P.map((p,i)=>`<article class="p ${PC[i]||'c1'}">
+const PC=['c2','c3','c4','c1','c1','c1','c1','c1'];
+const TH=['worma','ciri','touchline','tankbot','navbot','','',''];
+const SN=['WorMa','CIRI','Touchline','TankBot','SLAM NavBot','Inverted pendulum','VELA insole','SynapSense'];
+$('strip').innerHTML=P.map((p,i)=>`<a class="${PC[i]||'c1'}" href="#p${i}"><div class="im">${TH[i]?`<img src="media/thumb_${TH[i]}.jpg" alt="${esc(SN[i])}" loading="lazy">`:`<span>${esc(SN[i])}</span>`}</div><b>${esc(SN[i])}</b></a>`).join('');
+$('plist').innerHTML=P.map((p,i)=>`<article class="p ${PC[i]||'c1'}" id="p${i}">
  <p class="meta">${esc(p.t)} · <span class="keep">${esc(p.m)}</span></p>
  <h3>${esc(p.res)}</h3>
  <p class="role">${esc(p.role)}</p>
