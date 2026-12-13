@@ -84,7 +84,7 @@ const P=[
  process:['16-sensel Velostat insole on a flex PCB, read through a CD74HC4067 analog multiplexer by a Seeed XIAO ESP32-C6.','Browser heat-map viewer over Web Serial with auto-zero, auto scale, smoothing, deadband, CSV recording, replay and demo modes.','Python tool that renders static heat maps from saved logs.'],
  outcome:['Working prototype collecting real plantar-pressure data.'],
  lessons:['The map shows conductance above rest (µS), not calibrated force yet.','Three sensels aren’t responding yet, and the ESP32-C6 ADC saturates on very hard presses.'],
- tools:['ESP32-C6','Analog mux','Flex PCB','Velostat','Web Serial','Python'],vid:'',img:'',thumb:'',clip:'',demo:''},
+ tools:['ESP32-C6','Analog mux','Flex PCB','Velostat','Web Serial','Python'],vid:'media/vela_heatmap.mp4',poster:'media/thumb_vela.jpg',vcap:'Live viewer: the pressure map lights up under the forefoot and heel as weight shifts while walking.',thumb:'media/thumb_vela.jpg',clip:'',demo:''},
 {id:'pendulum',k:'c8',t:'Inverted pendulum',sub:'Self-balancing reaction wheel',when:'Fall 2025',ctx:'ROB-GY 5103 Mechatronics · team of 3',
  brief:'Reaction-wheel pendulum modelled from first principles and balanced with state feedback.',
  sum:'A reaction-wheel inverted pendulum balanced through physics-based modelling and state feedback instead of heuristic tuning.',
