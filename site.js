@@ -6,7 +6,7 @@ const DRIVE='https://drive.google.com/drive/folders/1ueuAKjAWs-2kzRgnDfTUh5-ZRg0
 
 /* Projects in display order. Every number comes from the lab summaries, the RoboSoft paper, course reports and slides. */
 const P=[
-{id:'worma',k:'c2',t:'WorMa',sub:'Amphibious worm robot',when:'Sept 2026 – present',ctx:'PREMA Lab, CREO · NYU Tandon · MS project',
+{id:'worma',k:'c1',t:'WorMa',sub:'Amphibious worm robot',when:'Sept 2026 – present',ctx:'PREMA Lab, CREO · NYU Tandon · MS project',
  brief:'MuJoCo digital twin, imitation learning with PPO fine-tuning, and a physical robot that now runs the simulator’s gait.',
  sum:'Amphibious robots have to cross from land into water without changing robots. I built WorMa’s digital twin, controllers and learned policy, and the physical robot now runs the simulator’s traveling-wave gait untethered.',
  role:'I own it end to end: simulation, controllers, learning, electronics and hardware.',team:'PI Prof. Nana Obayashi',
@@ -18,7 +18,7 @@ const P=[
  tools:['MuJoCo','Gymnasium','Stable-Baselines3','PyTorch','Zephyr','Arduino UNO Q','KiCad','Bus servos'],
  vid:'media/worma_land_to_water.mp4',poster:'media/thumb_worma.jpg',vcap:'MuJoCo: the learned policy crawls off the shore and dives (3× speed).',clip:'media/mq_worma.mp4',thumb:'media/thumb_worma.jpg',
  demo:'https://drive.google.com/drive/folders/1zTPyrJM6b-zG2gDgKv4wlRKjvHxKPWEd'},
-{id:'ciri',k:'c3',t:'CIRI',sub:'Cat-inspired retractable claws with soft hinges',when:'Sept – Nov 2026',ctx:'PREMA Lab, CREO · paper submitted to RoboSoft 2027',
+{id:'ciri',k:'c2',t:'CIRI',sub:'Cat-inspired retractable claws with soft hinges',when:'Sept – Nov 2026',ctx:'PREMA Lab, CREO · paper submitted to RoboSoft 2027',
  brief:'Simulation-guided soft-hinge claws: 10/10 climbs vs 2/10 for a rigid claw, with load-cell testing to check the simulation.',
  sum:'Needle claws on soft, fibrous surfaces slip, bend or break because a rigid joint concentrates load at the needle. Replacing the joint with a tendon-driven TPU flexure hinge, guided by simulation, made the robot climb in 10/10 trials vs 2/10.',
  role:'I built the MuJoCo simulation, the load-cell pull rig and data pipeline, and the CPG gait.',team:'PREMA Lab team; hinge model by my PhD mentor, Daniil Filimonov',
@@ -30,7 +30,7 @@ const P=[
  tools:['MuJoCo','Deformable contact','HX711 load cell','Dynamixel','Data logging','CPG','ESP32','TPU flexures'],
  vid:'media/ciri_robot_vs_mujoco.mp4',poster:'media/thumb_ciri.jpg',vcap:'Left: the robot on towel (1.8× speed). Right: the MuJoCo simulation of the same climb (6× simulated time).',clip:'media/mq_ciri.mp4',thumb:'media/thumb_ciri.jpg',
  demo:'https://drive.google.com/drive/folders/1iXYajJVCxqCgrLHQqBPgp3xgPJ02CE6V'},
-{id:'touchline',k:'c4',t:'Touchline',sub:'Hierarchical multi-agent RL for football',when:'Fall 2026',ctx:'ROB-GY 6323 Reinforcement Learning · team of 5',
+{id:'touchline',k:'c3',t:'Touchline',sub:'Hierarchical multi-agent RL for football',when:'Fall 2026',ctx:'ROB-GY 6323 Reinforcement Learning · team of 5',
  brief:'A learned manager directs two learned player networks in full 11 v 11 football. I built the manager.',
  sum:'Can a manager that changes instructions mid-match beat sticking to one tactic? We built a two-level RL team in a patched Google Research Football, and I built the manager agent that sets tactics and duties.',
  role:'I built the manager: the top-level agent that reads the score, clock and opponent and sets tactics and per-player duties about every 10 s.',team:'Team of five',
@@ -41,7 +41,7 @@ const P=[
  lessons:['Within one opponent, switching tactics mid-match didn’t pay.','Drills don’t transfer: the keeper matched the game’s keeper in drills but conceded 0.75 goals per full match.','Rewards get gamed: the keeper hid in the net and attackers kicked the ball out for progress reward until potential-based shaping fixed it.'],
  tools:['PPO','MAPPO','Multi-agent RL','Reward shaping','Python','Google Research Football'],
  vid:'media/mq_touchline.mp4',poster:'media/thumb_touchline.jpg',vcap:'Match footage from training.',clip:'media/mq_touchline.mp4',thumb:'media/thumb_touchline.jpg',demo:''},
-{id:'depthgate',k:'c1',t:'DepthGate',sub:'Depth-gated UKF localization with closed-loop control',when:'Spring 2026',ctx:'ROB-GY 6213 State Estimation · team of 2',
+{id:'depthgate',k:'c4',t:'DepthGate',sub:'Depth-gated UKF localization with closed-loop control',when:'Spring 2026',ctx:'ROB-GY 6213 State Estimation · team of 2',
  brief:'An overhead depth camera tracks a robot with a depth-gated UKF at ≈25 Hz and drives it to goals over Wi-Fi.',
  sum:'Track a differential-drive robot from a fixed overhead depth camera and drive it to clicked goals. An empty-scene depth baseline plus colour gating cuts 307,200 pixels per frame to a few hundred high-confidence ones, feeding a four-state UKF that closes the loop at about 25 Hz.',
  role:'Co-built the full system: perception pipeline, UKF, calibration and closed-loop controller.',team:'With Tejas Sriganesh',
@@ -52,7 +52,7 @@ const P=[
  lessons:['Calibrating yaw with the 20 cm body diameter instead of the 18 cm wheelbase under-estimated yaw rate by 13%; correcting it raised 117.5 to 132.7°/s across the filter and controller.','Next: motion-capture or AprilTag ground truth, a per-pixel UKF update, and an ablation of each gating stage.'],
  tools:['UKF','Intel RealSense','OpenCV','Python','ESP32','UDP','Calibration'],
  vid:'media/depthgate_maze.mp4',poster:'media/thumb_depthgate.jpg',vcap:'Overhead camera view: the UKF pose estimate tracks the robot along a planned path (1.5× speed).',clip:'media/depthgate_goal.mp4',thumb:'media/thumb_depthgate.jpg',demo:''},
-{id:'tankbot',k:'c1',t:'TankBot',sub:'All-terrain robot with an onboard LLM',when:'Jan – May 2026',ctx:'Advanced Mechatronics · team of 3',
+{id:'tankbot',k:'c5',t:'TankBot',sub:'All-terrain robot with an onboard LLM',when:'Jan – May 2026',ctx:'Advanced Mechatronics · team of 3',
  brief:'Tracked robot that carries open liquids on a ±2° stabilized platform while a Jetson turns LLM tool calls into motion.',
  sum:'The goal: carry open containers over uneven ground without spilling. I owned the stabilization system, which holds the payload within ±2° at 100 Hz while a Jetson handles LLM-driven commands.',
  role:'I owned the stabilization controller and the plant model.',team:'Team of three',
@@ -64,7 +64,7 @@ const P=[
  tools:['Jetson Orin','Pole placement','Arduino','FastAPI','Docker','Ollama','WireGuard'],
  vid:'media/mq_tankbot.mp4',poster:'media/thumb_tankbot.jpg',vcap:'TankBot driving.',clip:'media/mq_tankbot.mp4',thumb:'media/thumb_tankbot.jpg',
  demo:'https://drive.google.com/drive/folders/1Uf6yE9DsoBVAA865nZWGS0uQL8QfFuZo'},
-{id:'navbot',k:'c1',t:'SLAM NavBot',sub:'Autonomous mapping robot',when:'Jan 2026',ctx:'Robot Localization & Navigation (ROB-GY 6213)',
+{id:'navbot',k:'c6',t:'SLAM NavBot',sub:'Autonomous mapping robot',when:'Jan 2026',ctx:'Robot Localization & Navigation (ROB-GY 6213)',
  brief:'Untethered ROS robot running 2D LiDAR SLAM on a Raspberry Pi.',
  sum:'An untethered ROS robot that maps rooms and localizes itself with onboard 2D LiDAR SLAM.',
  role:'Build, integration and tuning.',team:'',
@@ -75,7 +75,7 @@ const P=[
  tools:['ROS','SLAM','LiDAR','Raspberry Pi','Python'],
  vid:'',img:'media/thumb_navbot.jpg',thumb:'media/thumb_navbot.jpg',clip:'',
  demo:'https://drive.google.com/drive/folders/1JPw3qK_kJx8BKVam19Gwxmf4KVOUL4sy'},
-{id:'vela',k:'c1',t:'VELA',sub:'Plantar-pressure smart insole',when:'2026',ctx:'Hardware prototype',
+{id:'vela',k:'c7',t:'VELA',sub:'Plantar-pressure smart insole',when:'2026',ctx:'Hardware prototype',
  brief:'16-sensel insole streaming a live pressure heat map, with early walk-vs-stand classification.',
  sum:'A wearable insole that maps foot pressure in real time and tells walking from standing.',
  role:'Sensor build, firmware and live viewer.',team:'',
@@ -85,7 +85,7 @@ const P=[
  outcome:['Working prototype collecting real plantar-pressure data.'],
  lessons:['The map shows conductance above rest (µS), not calibrated force yet.','Three sensels aren’t responding yet, and the ESP32-C6 ADC saturates on very hard presses.'],
  tools:['ESP32-C6','Analog mux','Flex PCB','Velostat','Web Serial','Python'],vid:'',img:'',thumb:'',clip:'',demo:''},
-{id:'pendulum',k:'c1',t:'Inverted pendulum',sub:'Self-balancing reaction wheel',when:'Fall 2025',ctx:'ROB-GY 5103 Mechatronics · team of 3',
+{id:'pendulum',k:'c8',t:'Inverted pendulum',sub:'Self-balancing reaction wheel',when:'Fall 2025',ctx:'ROB-GY 5103 Mechatronics · team of 3',
  brief:'Reaction-wheel pendulum modelled from first principles and balanced with state feedback.',
  sum:'A reaction-wheel inverted pendulum balanced through physics-based modelling and state feedback instead of heuristic tuning.',
  role:'Mechanical design, modelling, hardware assembly and integration (37% of the work).',team:'Team of three',
@@ -95,7 +95,7 @@ const P=[
  outcome:['Stable balance near upright under small disturbances.'],
  lessons:['The heavier flywheel drew more current and burned out the motor driver: next time, a higher-current driver.','Next steps: LQR, a state observer and swing-up control.'],
  tools:['Lagrangian modelling','State feedback','MATLAB','Arduino','Fusion 360'],vid:'',img:'',thumb:'',clip:'',demo:''},
-{id:'synapsense',k:'c1',t:'SynapSense',sub:'Seizure-detection wearable',when:'Fall 2026',ctx:'Real-Time Embedded Systems · team of 3',
+{id:'synapsense',k:'c9',t:'SynapSense',sub:'Seizure-detection wearable',when:'Fall 2026',ctx:'Real-Time Embedded Systems · team of 3',
  brief:'RTOS wrist wearable on a XIAO nRF52840 Sense in a 3D-printed enclosure.',
  sum:'A wrist-worn seizure-detection wearable running real-time firmware on a Seeed XIAO nRF52840 Sense.',
  role:'Embedded firmware and hardware.',team:'Team of three',
@@ -104,7 +104,7 @@ const P=[
  tools:['RTOS','nRF52840','Wearables','3D printing'],vid:'',img:'',thumb:'',clip:'',demo:''}
 ];
 
-const NUMS=[['5/5 vs 0/5','WorMa land-to-water in sim: imitation + PPO vs PPO from scratch','c2'],['10/10','CIRI climbs with soft hinges (rigid claw: 2/10)','c3'],['8 → 1','CIRI fully bent needles in 15 pull tests','c3'],['69% → 16%','Touchline goals conceded per shot attack, trained keeper','c4'],['±2°','TankBot payload hold at 100 Hz','c1']];
+const NUMS=[['5/5 vs 0/5','WorMa land-to-water in sim: imitation + PPO vs PPO from scratch','c1'],['10/10','CIRI climbs with soft hinges (rigid claw: 2/10)','c2'],['69% → 16%','Touchline goals conceded per shot attack, trained keeper','c3'],['≈25 Hz','DepthGate UKF tracking and control on one CPU thread','c4'],['±2°','TankBot payload hold at 100 Hz','c5']];
 
 /* nav state + theme */
 document.querySelectorAll('nav .links a').forEach(a=>{if(a.dataset.p===page)a.setAttribute('aria-current','page')});
@@ -133,7 +133,7 @@ if(page==='home'){
  $('cards').innerHTML=P.slice(0,4).map(p=>`<a class="card ${p.k}" href="projects.html#${p.id}"><div class="im">${p.clip?`<video src="${esc(p.clip)}" poster="${esc(p.thumb)}" muted loop playsinline preload="none"></video>`:`<img src="${esc(p.thumb)}" alt="" loading="lazy">`}</div><div class="tx"><p class="meta">${esc(p.ctx)}</p><h3>${esc(p.t)}: ${esc(p.sub)}</h3><p>${esc(p.brief)}</p><span class="go">Read the full project →</span></div></a>`).join('');
  document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');if(!v)return;c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>v.pause());c.addEventListener('focus',()=>v.play().catch(()=>{}))});
  if(matchMedia('(hover: none)').matches)document.querySelectorAll('.card video').forEach(v=>{v.preload='metadata';v.autoplay=true;v.play().catch(()=>{})});
- $('mini').innerHTML=P.slice(4).map(p=>`<a href="projects.html#${p.id}"><h3>${esc(p.t)} →</h3><p>${esc(p.brief)}</p></a>`).join('');
+ $('mini').innerHTML=P.slice(4).map(p=>`<a class="${p.k}" href="projects.html#${p.id}"><h3>${esc(p.t)} →</h3><p>${esc(p.brief)}</p></a>`).join('');
 }
 
 /* PROJECTS: detailed, one section per project */
@@ -155,21 +155,21 @@ if(page==='projects'){
 
 /* ABOUT */
 if(page==='about'){
- const F=[['Robot learning','Behaviour cloning from a scripted expert, then PPO fine-tuning (WorMa); multi-agent PPO/MAPPO with a learned manager (Touchline); reward design against reward hacking.','c2'],['Data acquisition & testing','Load-cell pull rig at 80 Hz sweeping angle, hinge and substrate with five repeats per condition (CIRI); servo endurance and waterproofing tests; live IMU telemetry.','c3'],['Hardware & system integration','Jetson + dedicated MCUs, bus servos over UART, Arduino UNO Q with Zephyr, a KiCad IMU shield, 3D-printed mechanisms.','c4'],['Simulation & validation','MuJoCo digital twins with contact, buoyancy and deformable substrates, checked against measured forces and hardware runs.','c1']];
+ const F=[['Robot learning','Behaviour cloning from a scripted expert, then PPO fine-tuning (WorMa); multi-agent PPO/MAPPO with a learned manager (Touchline); reward design against reward hacking.','c1'],['Data acquisition & testing','Load-cell pull rig at 80 Hz sweeping angle, hinge and substrate with five repeats per condition (CIRI); servo endurance and waterproofing tests; live IMU telemetry.','c2'],['Hardware & system integration','Jetson + dedicated MCUs, bus servos over UART, Arduino UNO Q with Zephyr, a KiCad IMU shield, 3D-printed mechanisms.','c3'],['Simulation & validation','MuJoCo digital twins with contact, buoyancy and deformable substrates, checked against measured forces and hardware runs.','c4']];
  $('flist').innerHTML=F.map(([h,p,c])=>`<div class="${c}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
  const X=[['Graduate Researcher, PREMA Lab (CREO), NYU Tandon','Sept 2026 – present','PI: Prof. Nana Obayashi. WorMa (MS project) and CIRI (RoboSoft 2027 submission).'],['Teaching Assistant, Measurement Systems Lab (ME-UY2511)','Oct 2026 – present','Build and run undergraduate experiments on sensing, instrumentation and data acquisition.'],['Robotics & Mechatronics Instructor, NYU K12 STEM','Summer 2026','Taught microcontroller fundamentals and automation to high-school students.'],['Software Engineering Intern, Bostonlogix','Aug – Dec 2023','Automated data migration pipelines in Python, SQL and MongoSH, cutting manual data handling by an estimated 60%.'],['M.S. Mechatronics & Robotics Engineering, NYU Tandon','Aug 2025 – May 2027','Robot Perception, Reinforcement Learning, State Estimation, Localization & Navigation, Kinematics & Dynamics, Advanced Mechatronics.'],['B.Tech. Computer Science (AI & Robotics), VIT','2021 – 2025','Machine Learning for Robotics, Robot Simulations, Embedded Systems.']];
- $('xlist').innerHTML=X.map(([h,w,p])=>`<div class="x"><div><h3>${esc(h)}</h3><div class="when">${esc(w)}</div></div><p>${esc(p)}</p></div>`).join('');
+ $('xlist').innerHTML=X.map(([h,w,p],i)=>`<div class="x c${i%9+1}"><div><h3>${esc(h)}</h3><div class="when">${esc(w)}</div></div><p>${esc(p)}</p></div>`).join('');
  const S=[['Control & estimation','State-space control, pole placement, LQR/LQG, Kalman/EKF/UKF, particle filters, sensor fusion'],['Robot learning & sim','PPO, imitation learning, PyTorch, Stable-Baselines3, Gymnasium, MuJoCo, CoppeliaSim, MATLAB/Simulink'],['Robotics & perception','ROS, SLAM, LiDAR, OpenCV, Intel RealSense, kinematics & dynamics'],['Data & testing','Sensor logging and synchronisation, load cells (HX711), IMU calibration and fusion, endurance and reliability testing'],['Hardware & embedded','Jetson Orin, Raspberry Pi, ESP32, STM32, Arduino, Dynamixel, IMUs, I2C/SPI/UART, AVR registers'],['Software & mechanical','Python, C++, C, MATLAB, Git, Linux, Docker, FastAPI, SolidWorks, Fusion 360, FDM 3D printing']];
- $('slist').innerHTML=S.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
+ $('slist').innerHTML=S.map(([h,p],i)=>`<li class="c${i%9+1}"><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
  const M=[['EnKF visual-inertial navigation','Ensemble Kalman filter for visual-inertial navigation with an Intel RealSense depth camera.'],['Manta-ray swimming robot','ESP32-WROVER with two servo-driven fins, MPU-6050 and GPS; WASD control over WebSocket and a live MJPEG camera stream.'],['Dronelivery quadcopter','S500 quadcopter flying autonomous GPS waypoints.'],['Holonomic person-follower','Three-wheeled omnidirectional robot: Arduino + Propeller + Jetson Nano with OpenCV tracking.']];
- $('mlist').innerHTML=M.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
+ $('mlist').innerHTML=M.map(([h,p],i)=>`<li class="c${(i+5)%9+1}"><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
 }
 
 /* DEMO VIDEOS */
 if(page==='videos'){
  const V=P.filter(p=>p.vid||p.clip);
  $('vlist').innerHTML=V.map(p=>`<div class="vid ${p.k}"><div class="v"><video src="${esc(p.vid||p.clip)}" poster="${esc(p.poster||p.thumb)}" controls muted loop playsinline preload="metadata"></video></div><h3>${esc(p.t)}: ${esc(p.sub)}</h3><p>${esc(p.vcap||'')}</p><a class="more" href="projects.html#${p.id}">About this project →</a>${p.demo?` &nbsp; <a class="more" href="${esc(p.demo)}">More footage ↗</a>`:''}</div>`).join('');
- $('dlist').innerHTML=P.filter(p=>p.demo&&!p.vid&&!p.clip).map(p=>`<li><h3><a href="${esc(p.demo)}">${esc(p.t)} footage ↗</a></h3><p>${esc(p.brief)}</p></li>`).join('');
+ $('dlist').innerHTML=P.filter(p=>p.demo&&!p.vid&&!p.clip).map(p=>`<li class="${p.k}"><h3><a href="${esc(p.demo)}">${esc(p.t)} footage ↗</a></h3><p>${esc(p.brief)}</p></li>`).join('');
 }
 
 /* motion: reveal on scroll, flash the project you jumped to */
