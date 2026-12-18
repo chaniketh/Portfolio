@@ -31,15 +31,15 @@ const P=[
  vid:'media/ciri_robot_vs_mujoco.mp4',poster:'media/thumb_ciri.jpg',vcap:'Left: the robot on towel (1.8× speed). Right: the MuJoCo simulation of the same climb (6× simulated time).',clip:'media/mq_ciri.mp4',thumb:'media/thumb_ciri.jpg',
  demo:'https://drive.google.com/drive/folders/1iXYajJVCxqCgrLHQqBPgp3xgPJ02CE6V'},
 {id:'touchline',k:'c3',t:'Touchline',sub:'Hierarchical multi-agent RL for football',when:'Fall 2026',ctx:'',
- brief:'A learned manager directs two learned player networks in full 11 v 11 football. I built the manager.',
- sum:'Can a manager that changes instructions mid-match beat sticking to one tactic? We built a two-level RL team in a patched Google Research Football, and I built the manager agent that sets tactics and duties.',
- role:'I built the manager: the top-level agent that reads the score, clock and opponent and sets tactics and per-player duties about every 10 s.',team:'',
- res:'Trained goalkeeper: goals conceded on shots fell from 69% to 16% per attack, below the game’s built-in keeper (19%).',
- problem:['Fixed tactics can’t react to the score or to how the opponent plays.','The question: can a learned manager, talking to players only through readable duties, adapt better than any fixed tactic?'],
- process:['Three networks: the manager, one MAPPO policy shared by ten outfield players (centralised critic, decentralised execution), and a separate goalkeeper network, all trained with PPO in full 11 v 11 matches.','Patched Google Research Football fork: more realistic ball physics, agent-controlled kick power and player archetypes, every patch switchable and tested against the upstream engine.','Keeper reward iterated through three versions to stop reward hacking.'],
- outcome:['Against a human-like bot, gegenpressing won by 2.8–0.2 goals per match, and the manager learned to pick it in all 1,881 of its test decisions.','Against the game’s own AI, a compact shape won instead: the opponent decides the best tactic.','Keeper v3 cut goals from crosses from 22% to 13%.'],
- lessons:['Within one opponent, switching tactics mid-match didn’t pay.','Drills don’t transfer: the keeper matched the game’s keeper in drills but conceded 0.75 goals per full match.','Rewards get gamed: the keeper hid in the net and attackers kicked the ball out for progress reward until potential-based shaping fixed it.'],
- tools:['PPO','MAPPO','Multi-agent RL','Reward shaping','Python','Google Research Football'],
+ brief:'I built the manager: a learned agent that reads the match and sets tactics and duties for an RL football team in full 11 v 11.',
+ sum:'Can a manager that changes instructions mid-match beat sticking to one tactic? Our team built a two-level RL side in a patched Google Research Football. My part was the manager: the top-level agent that decides how the team plays.',
+ role:'I built the manager agent. Teammates built the player and goalkeeper policies and the patched game.',team:'',
+ res:'The manager learned the winning tactic for each opponent: gegenpressing against a human-like bot, chosen in all 1,881 of its test decisions.',
+ problem:['Fixed tactics can’t react to the score or to how the opponent plays.','The question for the manager: talking to players only through readable duties, can a learned coach adapt better than any fixed tactic?'],
+ process:['Designed the manager as the top level of the hierarchy: it observes the score, the clock and the opponent, and about every 10 s sets the team tactic and per-player duties.','Kept the interface readable: players receive duties, not hidden signals, so every manager decision can be inspected.','Trained it with PPO in full 11 v 11 matches on top of the team’s player policies (one MAPPO policy shared by ten outfield players, plus a goalkeeper).','Evaluated its decisions against different opponents to see whether it adapts or settles on one tactic.'],
+ outcome:['Against a human-like bot, the manager picked gegenpressing in all 1,881 test decisions, and gegenpressing won by 2.8–0.2 goals per match.','Against the game’s own AI, a compact shape won instead: the manager’s best choice depends on the opponent.'],
+ lessons:['Within one opponent, switching tactics mid-match didn’t pay: a learned manager converges on the single best tactic.','To make a manager truly adaptive, train it against a pool of varied opponents so no one tactic always wins.'],
+ tools:['PPO','Hierarchical RL','Multi-agent RL','Python','Google Research Football'],
  vid:'media/mq_touchline.mp4',poster:'media/thumb_touchline.jpg',vcap:'Match footage from training.',clip:'media/mq_touchline.mp4',thumb:'media/thumb_touchline.jpg',demo:''},
 {id:'depthgate',k:'c4',t:'DepthGate',sub:'Depth-gated UKF localization with closed-loop control',when:'Spring 2026',ctx:'',
  brief:'An overhead depth camera tracks a robot with a depth-gated UKF at ≈25 Hz and drives it to goals over Wi-Fi.',
@@ -104,7 +104,7 @@ const P=[
  tools:['RTOS','nRF52840','Bluetooth LE','GATT','Wearables','3D printing'],vid:'media/synapsense_wrist.mp4',poster:'media/thumb_synapsense.jpg',vcap:'Simulated seizure-like shaking of the hand, the motion SynapSense detects from the wrist.',thumb:'media/thumb_synapsense.jpg',clip:'',demo:''}
 ];
 
-const NUMS=[['5 of 5','WorMa made it from land into water every time with our learned controller in simulation; the standard approach made it 0 times.','c1'],['10 of 10','climbs succeeded with CIRI’s soft-hinge claw, versus 2 of 10 with a rigid claw.','c2'],['4× fewer goals','let in by Touchline’s AI goalkeeper once we trained it (69% of shots down to 16%).','c3'],['25× a second','DepthGate works out where the robot is and steers it, running on a single laptop processor core.','c4'],['Within 2°','TankBot keeps its payload level while it drives, correcting itself 100 times a second.','c5']];
+const NUMS=[['5 of 5','WorMa made it from land into water every time with our learned controller in simulation; the standard approach made it 0 times.','c1'],['10 of 10','climbs succeeded with CIRI’s soft-hinge claw, versus 2 of 10 with a rigid claw.','c2'],['1,881 of 1,881','test decisions where my Touchline manager chose the tactic that wins against a human-like opponent.','c3'],['25× a second','DepthGate works out where the robot is and steers it, running on a single laptop processor core.','c4'],['Within 2°','TankBot keeps its payload level while it drives, correcting itself 100 times a second.','c5']];
 
 /* nav state + theme */
 document.querySelectorAll('nav .links a').forEach(a=>{if(a.dataset.p===page)a.setAttribute('aria-current','page')});
@@ -138,24 +138,47 @@ if(page==='home'){
 
 /* PROJECTS: detailed, one section per project */
 if(page==='projects'){
- $('jump').innerHTML=P.map(p=>`<a class="${p.k}" href="#${p.id}">${esc(p.t)}</a>`).join('');
- $('plist').innerHTML=P.map(p=>`<article class="pj ${p.k}" id="${p.id}">
-  <div class="head"><div>
+ if($('jump'))$('jump').innerHTML=P.map(p=>`<a class="${p.k}" href="#${p.id}">${esc(p.t)}</a>`).join('');
+ const pend=`<div class="v pj-draw"><svg viewBox="0 0 320 200" role="img" aria-label="Line drawing of a reaction-wheel inverted pendulum"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M60 182 H260" /><path d="M150 182 L160 60 L170 182" /><circle cx="160" cy="60" r="34"/><circle cx="160" cy="60" r="26" stroke-dasharray="3 4"/><circle cx="160" cy="60" r="6"/><path d="M160 182 m-40 0 a40 40 0 0 1 8 -24" stroke-dasharray="2 4"/><path d="M196 60 a36 36 0 0 1 -8 24" /><path d="M186 86 l2 -6 l5 4"/></g><text x="214" y="56" font-size="10" fill="currentColor" font-family="ui-monospace,Menlo,monospace" letter-spacing="1.5">FLYWHEEL</text><text x="182" y="150" font-size="10" fill="currentColor" font-family="ui-monospace,Menlo,monospace" letter-spacing="1.5">PIVOT</text></svg></div><p class="cap">Drawing: reaction wheel on a pivoting frame; spinning the flywheel pushes the body back upright.</p>`;
+ $('rail').innerHTML='<i class="rail-fill"></i>'+P.map((p,i)=>`<a class="${p.k}" href="#${p.id}" data-i="${i}"><b></b><span>${String(i+1).padStart(2,'0')} · ${esc(p.t)}</span></a>`).join('');
+ $('plist').innerHTML=P.map((p,i)=>`<article class="pj pj2 ${p.k}" id="${p.id}">
+  <div class="pj-media"><div class="pj-sticky">
+   <p class="pj-idx"><span>${String(i+1).padStart(2,'0')}</span> / ${String(P.length).padStart(2,'0')}</p>
+   ${p.vid||p.img?media(p):pend}
+   <div class="tags">${p.tools.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+   ${p.demo?`<p style="margin:18px 0 0"><a class="btn" href="${esc(p.demo)}">More footage ↗</a></p>`:''}
+  </div></div>
+  <div class="pj-text">
    <p class="meta">${p.ctx?esc(p.ctx)+' · ':''}<span class="keep">${esc(p.when)}</span></p>
    <h2><span class="nm">${esc(p.t)}</span>: ${esc(p.sub)}</h2>
    <p class="sum">${esc(p.sum)}</p>
    <dl><dt>My role</dt><dd>${esc(p.role)}</dd>${p.team?`<dt>Lab</dt><dd>${esc(p.team)}</dd>`:''}</dl>
    <p class="res">${esc(p.res)}</p>
-  </div><figure style="margin:0">${media(p)}</figure></div>
-  <div class="body">${list('Problem',p.problem)}${list('What I did',p.process)}${list('Results',p.outcome)}</div>
-  ${p.lessons.length?`<div class="body" style="grid-template-columns:minmax(0,1fr);margin-top:20px">${list('Engineering insights &amp; next steps',p.lessons)}</div>`:''}
-  <div class="foot"><div class="tags">${p.tools.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.demo?`<a class="btn" href="${esc(p.demo)}">Demo videos</a>`:''}</div>
+   <div class="pj-steps">${list('Problem',p.problem)}${list('What I did',p.process)}${list('Results',p.outcome)}${list('Engineering insights &amp; next steps',p.lessons)}</div>
+  </div>
  </article>`).join('');
+ /* active project: rail, media emphasis, play only the visible video */
+ const arts=[...document.querySelectorAll('.pj2')], links=[...document.querySelectorAll('#rail a')], fill=document.querySelector('.rail-fill');
+ document.querySelectorAll('#plist video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.preload='none'});
+ let act=-1;
+ const upd=()=>{
+  const mid=innerHeight*0.42;let k=0;
+  arts.forEach((a,i)=>{if(a.getBoundingClientRect().top<=mid)k=i});
+  if(k!==act){act=k;
+   arts.forEach((a,i)=>a.classList.toggle('act',i===k));
+   links.forEach((l,i)=>{l.classList.toggle('on',i===k);l.classList.toggle('done',i<k)});
+   document.querySelectorAll('#plist video').forEach(v=>{const mine=arts[k].contains(v);if(mine){v.preload='auto';v.play().catch(()=>{})}else v.pause()});
+  }
+  if(fill&&links.length>1){const r=arts[k].getBoundingClientRect(),f=Math.min(1,Math.max(0,(mid-r.top)/Math.max(r.height,1)));
+   const a0=links[0].offsetTop,aK=links[k].offsetTop,aN=links[Math.min(k+1,links.length-1)].offsetTop;
+   fill.style.height=(aK-a0+(aN-aK)*f)+'px'}
+ };
+ addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();
 }
 
 /* ABOUT */
 if(page==='about'){
- const F=[['Robot learning','Behaviour cloning from a scripted expert, then PPO fine-tuning (WorMa); multi-agent PPO/MAPPO with a learned manager (Touchline); reward design against reward hacking.','c1'],['Data acquisition & testing','Load-cell pull rig at 80 Hz sweeping angle, hinge and substrate with five repeats per condition (CIRI); servo endurance and waterproofing tests; live IMU telemetry.','c2'],['Hardware & system integration','Jetson + dedicated MCUs, bus servos over UART, Arduino UNO Q with Zephyr, a KiCad IMU shield, 3D-printed mechanisms.','c3'],['Simulation & validation','MuJoCo digital twins with contact, buoyancy and deformable substrates, checked against measured forces and hardware runs.','c4']];
+ const F=[['Robot learning','Behaviour cloning from a scripted expert, then PPO fine-tuning (WorMa); a learned manager agent directing a multi-agent PPO team (Touchline).','c1'],['Data acquisition & testing','Load-cell pull rig at 80 Hz sweeping angle, hinge and substrate with five repeats per condition (CIRI); servo endurance and waterproofing tests; live IMU telemetry.','c2'],['Hardware & system integration','Jetson + dedicated MCUs, bus servos over UART, Arduino UNO Q with Zephyr, a KiCad IMU shield, 3D-printed mechanisms.','c3'],['Simulation & validation','MuJoCo digital twins with contact, buoyancy and deformable substrates, checked against measured forces and hardware runs.','c4']];
  if($('plist2'))$('plist2').innerHTML=P.map(p=>`<a class="${p.k}" href="projects.html#${p.id}"><h3><span class="nm">${esc(p.t)}</span> →</h3><p>${esc(p.brief)}</p></a>`).join('');
  $('flist').innerHTML=F.map(([h,p,c])=>`<div class="${c}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
  const X=[['Graduate Researcher, PREMA Lab (CREO), NYU Tandon','Sept 2026 – present','PI: Prof. Nana Obayashi. WorMa (MS project) and CIRI (RoboSoft 2027 submission).'],['Teaching Assistant, Measurement Systems Lab (ME-UY2511)','Oct 2026 – present','Build and run undergraduate experiments on sensing, instrumentation and data acquisition.'],['Robotics & Mechatronics Instructor, NYU K12 STEM','Summer 2026','Taught microcontroller fundamentals and automation to high-school students.'],['Software Engineering Intern, Bostonlogix','Aug – Dec 2023','Automated data migration pipelines in Python, SQL and MongoSH, cutting manual data handling by an estimated 60%.'],['M.S. Mechatronics & Robotics Engineering, NYU Tandon','Aug 2025 – May 2027','Robot Perception, Reinforcement Learning, State Estimation, Localization & Navigation, Kinematics & Dynamics, Advanced Mechatronics.'],['B.Tech. Computer Science (AI & Robotics), VIT','2021 – 2025','Machine Learning for Robotics, Robot Simulations, Embedded Systems.']];
