@@ -213,14 +213,35 @@ main{animation:pagein .45s ease}
 .rail{position:fixed;left:26px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:26px;padding:4px 0}
 .rail::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:1px;background:var(--rule)}
 .rail-fill{position:absolute;left:6px;top:10px;width:1px;height:0;background:var(--ink-3);transition:height .15s linear}
-.rail a{position:relative;display:flex;align-items:center;gap:12px;text-decoration:none;height:14px}
+.rail a{position:relative;display:flex;align-items:center;text-decoration:none;height:14px;width:14px}
 .rail b{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink-4);background:var(--bg);box-sizing:border-box;transition:all .3s;flex:none;position:relative;z-index:1}
 .rail a.done b{border-color:var(--ink-3)}
 .rail a.on b{border-color:var(--k);background:var(--k);box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 25%,transparent)}
-.rail span{font:500 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;background:var(--bg);padding:2px 6px}
+.rail span{position:absolute;left:22px;pointer-events:none;font:500 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;background:var(--bg);padding:2px 6px}
 .rail a:hover span{opacity:1;transform:none}
 .rail a.on span{color:var(--k)}
 @media(max-width:1180px){.rail{display:none}}
 @media(min-width:1181px){.jump{display:none}}
 @media(max-width:900px){html body .pj2{grid-template-columns:1fr;gap:22px;padding:36px 0 56px}.pj-sticky{position:static}.pj2 .pj-sticky .v{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.pj2 .pj-sticky .v{transform:none;opacity:1;transition:none}}
+
+/* ---- on-page footage viewer ---- */
+button.btn{font:inherit;font-size:14px;letter-spacing:.08em;text-transform:uppercase;background:none;cursor:pointer}
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--k,var(--ink-4))}
+.mf{width:min(1100px,94vw);max-height:94vh;padding:18px 20px 20px;border:1px solid var(--rule);border-top:3px solid var(--k,var(--c1));background:var(--bg);color:var(--ink);box-sizing:border-box}
+.mf::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+.mf[open]{animation:mfin .28s ease}
+@keyframes mfin{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.mf-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.mf-top .meta{margin:0;color:var(--k,var(--ink-3))}
+.mf-x{font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--rule);color:var(--ink-2);padding:8px 12px;cursor:pointer}
+.mf-stage{position:relative;display:flex;align-items:center;justify-content:center;background:var(--media);min-height:200px}
+.mf-media{display:flex;justify-content:center;width:100%}
+.mf-media video,.mf-media img{display:block;max-width:100%;max-height:70vh;width:auto;height:auto}
+.mf-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:64px;font-size:30px;line-height:1;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink-strong);border:1px solid var(--rule);cursor:pointer}
+.mf-prev{left:8px}.mf-next{right:8px}
+.mf-cap{margin:12px 0 10px;color:var(--ink-2);font-size:15px}
+.mf-thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.mf-thumbs button{font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:none;color:var(--ink-3);border:1px solid var(--rule);padding:6px 10px;cursor:pointer}
+.mf-thumbs button.on{color:var(--ink-strong);border-color:var(--k,var(--c1))}
+@media(max-width:640px){.mf{padding:12px}.mf-media video,.mf-media img{max-height:58vh}.mf-nav{width:36px;height:52px}}

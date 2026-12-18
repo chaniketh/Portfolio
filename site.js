@@ -104,6 +104,48 @@ const P=[
  tools:['RTOS','nRF52840','Bluetooth LE','GATT','Wearables','3D printing'],vid:'media/synapsense_wrist.mp4',poster:'media/thumb_synapsense.jpg',vcap:'Simulated seizure-like shaking of the hand, the motion SynapSense detects from the wrist.',thumb:'media/thumb_synapsense.jpg',clip:'',demo:''}
 ];
 
+/* Extra footage shown in the on-page viewer (all silent) */
+const MORE={
+ worma:[{v:'media/more/worma_rl_rollout.mp4',c:'MuJoCo: the imitation + PPO policy’s full land-to-water rollout.'},{v:'media/more/worma_sim_twin.mp4',c:'MuJoCo digital twin: the five-link body and its traveling-wave gait in the simulator.'}],
+ ciri:[{v:'media/more/ciri_trials.mp4',c:'Climbing trials side by side: flexible TPU hinges vs a fixed PLA foot.'},{i:'media/more/ciri_photo.jpg',c:'The dual-arm climber with its tendon-driven claws.'}],
+ tankbot:[{v:'media/more/tankbot_drive.mp4',c:'Driving TankBot from the laptop.'},{i:'media/more/tankbot_photo.jpg',c:'TankBot with its two-axis stabilized payload platform.'}],
+ navbot:[{v:'media/more/navbot_run_a.mp4',c:'Localization run: live map and encoder readout during a trial.'},{v:'media/more/navbot_run_b.mp4',c:'Tracking view: camera feed, masks and the estimated path.'}]
+};
+const moreBtn=(id,cls)=>MORE[id]?`<button type="button" class="${cls||'btn'}" data-more="${id}">More footage · ${MORE[id].length}</button>`:'';
+(function(){
+ let dlg,cur=null,idx=0;
+ const build=()=>{
+  dlg=document.createElement('dialog');dlg.className='mf';
+  dlg.innerHTML=`<div class="mf-top"><p class="meta" id="mfTitle"></p><button type="button" class="mf-x" aria-label="Close">Close ✕</button></div>
+  <div class="mf-stage"><button type="button" class="mf-nav mf-prev" aria-label="Previous">‹</button><div class="mf-media" id="mfMedia"></div><button type="button" class="mf-nav mf-next" aria-label="Next">›</button></div>
+  <p class="mf-cap" id="mfCap"></p><div class="mf-thumbs" id="mfThumbs"></div>`;
+  document.body.appendChild(dlg);
+  dlg.querySelector('.mf-x').onclick=()=>dlg.close();
+  dlg.querySelector('.mf-prev').onclick=()=>show(idx-1);
+  dlg.querySelector('.mf-next').onclick=()=>show(idx+1);
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v)v.pause();$('mfMedia').innerHTML=''});
+  dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)});
+ };
+ const show=i=>{
+  const list=MORE[cur];idx=(i+list.length)%list.length;const m=list[idx];
+  $('mfMedia').innerHTML=m.v?`<video src="${esc(m.v)}" controls autoplay muted loop playsinline></video>`:`<img src="${esc(m.i)}" alt="${esc(m.c)}">`;
+  $('mfCap').textContent=m.c+'  ('+(idx+1)+' / '+list.length+')';
+  [...$('mfThumbs').children].forEach((b,j)=>b.classList.toggle('on',j===idx));
+  dlg.querySelectorAll('.mf-nav').forEach(b=>b.hidden=list.length<2);
+ };
+ const open=id=>{
+  if(!MORE[id])return; if(!dlg)build(); cur=id;
+  const p=P.find(x=>x.id===id);
+  dlg.className='mf '+(p?p.k:'');
+  $('mfTitle').textContent=(p?p.t:'')+' · more footage';
+  $('mfThumbs').innerHTML=MORE[id].map((m,j)=>`<button type="button" aria-label="Item ${j+1}">${m.v?'▶ Video':'Photo'} ${j+1}</button>`).join('');
+  [...$('mfThumbs').children].forEach((b,j)=>b.onclick=()=>show(j));
+  dlg.showModal();show(0);
+ };
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-more]');if(b){e.preventDefault();open(b.dataset.more)}});
+})();
+
 const NUMS=[['5 of 5','WorMa made it from land into water every time with our learned controller in simulation; the standard approach made it 0 times.','c1'],['10 of 10','climbs succeeded with CIRI’s soft-hinge claw, versus 2 of 10 with a rigid claw.','c2'],['1,881 of 1,881','test decisions where my Touchline manager chose the tactic that wins against a human-like opponent.','c3'],['25× a second','DepthGate works out where the robot is and steers it, running on a single laptop processor core.','c4'],['Within 2°','TankBot keeps its payload level while it drives, correcting itself 100 times a second.','c5']];
 
 /* nav state + theme */
@@ -146,7 +188,7 @@ if(page==='projects'){
    <p class="pj-idx"><span>${String(i+1).padStart(2,'0')}</span> / ${String(P.length).padStart(2,'0')}</p>
    ${p.vid||p.img?media(p):pend}
    <div class="tags">${p.tools.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-   ${p.demo?`<p style="margin:18px 0 0"><a class="btn" href="${esc(p.demo)}">More footage ↗</a></p>`:''}
+   ${MORE[p.id]?`<p style="margin:18px 0 0">${moreBtn(p.id)}</p>`:''}
   </div></div>
   <div class="pj-text">
    <p class="meta">${p.ctx?esc(p.ctx)+' · ':''}<span class="keep">${esc(p.when)}</span></p>
@@ -192,8 +234,8 @@ if(page==='about'){
 /* DEMO VIDEOS */
 if(page==='videos'){
  const V=P.filter(p=>p.vid||p.clip);
- $('vlist').innerHTML=V.map(p=>`<div class="vid ${p.k}"><div class="v"><video src="${esc(p.vid||p.clip)}" poster="${esc(p.poster||p.thumb)}" controls muted loop playsinline preload="metadata"></video></div><h3>${esc(p.t)}: ${esc(p.sub)}</h3><p>${esc(p.vcap||'')}</p><a class="more" href="projects.html#${p.id}">About this project →</a>${p.demo?` &nbsp; <a class="more" href="${esc(p.demo)}">More footage ↗</a>`:''}</div>`).join('');
- $('dlist').innerHTML=P.filter(p=>p.demo&&!p.vid&&!p.clip).map(p=>`<li class="${p.k}"><h3><a href="${esc(p.demo)}">${esc(p.t)} footage ↗</a></h3><p>${esc(p.brief)}</p></li>`).join('');
+ $('vlist').innerHTML=V.map(p=>`<div class="vid ${p.k}"><div class="v"><video src="${esc(p.vid||p.clip)}" poster="${esc(p.poster||p.thumb)}" controls muted loop playsinline preload="metadata"></video></div><h3>${esc(p.t)}: ${esc(p.sub)}</h3><p>${esc(p.vcap||'')}</p><a class="more" href="projects.html#${p.id}">About this project →</a>${MORE[p.id]?` &nbsp; ${moreBtn(p.id,'more linkbtn')}`:''}</div>`).join('');
+ $('dlist').innerHTML=P.filter(p=>MORE[p.id]).map(p=>`<li class="${p.k}"><h3><button type="button" class="linkbtn" data-more="${p.id}">${esc(p.t)}: ${MORE[p.id].length} more →</button></h3><p>${esc(p.brief)}</p></li>`).join('');
 }
 
 /* motion: reveal on scroll, flash the project you jumped to */
