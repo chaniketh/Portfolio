@@ -245,3 +245,36 @@ button.btn{font:inherit;font-size:14px;letter-spacing:.08em;text-transform:upper
 .mf-thumbs button{font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:none;color:var(--ink-3);border:1px solid var(--rule);padding:6px 10px;cursor:pointer}
 .mf-thumbs button.on{color:var(--ink-strong);border-color:var(--k,var(--c1))}
 @media(max-width:640px){.mf{padding:12px}.mf-media video,.mf-media img{max-height:58vh}.mf-nav{width:36px;height:52px}}
+
+/* ---- Home: humanoid blueprint, black and white ---- */
+.hm{position:relative;overflow:clip;border-top:1px solid var(--rule)}
+.hm-stage{position:sticky;top:0;height:100vh;margin-bottom:-100vh;z-index:0;overflow:hidden;
+ background-image:linear-gradient(color-mix(in srgb,var(--ink-strong) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink-strong) 9%,transparent) 1px,transparent 1px),linear-gradient(color-mix(in srgb,var(--ink-strong) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink-strong) 4%,transparent) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.hm-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 50%,var(--bg));pointer-events:none}
+.hm-stage canvas{position:absolute;inset:0;display:block;z-index:1}
+.hm-flow{position:relative;z-index:1}
+.hm-block{height:100vh;display:flex;align-items:center}
+.hm-block .wrap{width:100%}
+.hm-panel{margin-left:56%;max-width:30em}
+.hm-panel h2{font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.03em;margin-bottom:14px}
+.hm-panel .lead{margin:0 0 16px}
+.hm-chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0}
+.hm-chips a{color:var(--ink-strong);text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink-3);padding-bottom:3px}
+.hm-chips a:hover{border-color:var(--ink-strong)}
+@media(max-width:760px),(orientation:portrait){
+ .hm-block{align-items:flex-end;padding-bottom:5vh;box-sizing:border-box}
+ .hm-panel{margin-left:0;max-width:none;padding:16px 18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border:1px solid var(--rule)}
+ .hm-panel h2{font-size:26px}.hm-panel .lead{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.hm-panel{opacity:1!important}}
+
+/* ---- blueprint background across the site ---- */
+body{background-color:var(--bg);
+ background-image:linear-gradient(color-mix(in srgb,var(--ink-strong) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink-strong) 7%,transparent) 1px,transparent 1px),linear-gradient(color-mix(in srgb,var(--ink-strong) 3%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink-strong) 3%,transparent) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-attachment:fixed}
+.hm-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.11}
+.hm-bg canvas{position:absolute;inset:0}
+main,footer{position:relative;z-index:1}
+nav{position:sticky;z-index:10}
+.hm-stage{background-image:none}

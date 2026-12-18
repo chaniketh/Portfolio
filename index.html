@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Home page of a robotics engineering portfolio: a short intro with photo, a rotating player of project clips, key results and brief cards linking to detailed projects. Dark page where each project has its own accent colour. Also called a personal website or CV site.">
 <meta name="description" content="Aniketh Chigullapally, robotics engineer: robot learning, MuJoCo simulation, test rigs and embedded hardware. M.S. Mechatronics and Robotics, NYU Tandon.">
 <script>(function(){var t=null;try{t=localStorage.getItem('pf-theme')}catch(e){}var r=document.documentElement;if(t&&!r.getAttribute('data-theme'))r.setAttribute('data-theme',t)})();</script>
-<link rel="stylesheet" href="site.css?v=202612172045">
+<link rel="stylesheet" href="site.css?v=202612172300">
 </head>
 <body data-page="home">
 <nav><div class="wrap"><a class="home" href="index.html">Aniketh Chigullapally</a><div class="links"><a data-p="home" href="index.html">Home</a><a data-p="projects" href="projects.html">Projects</a><a data-p="about" href="about.html">About me</a><a data-p="videos" href="videos.html">Demo videos</a></div><button id="theme" type="button" aria-label="Switch dark or bright theme">Bright</button></div></nav>
@@ -22,6 +22,19 @@
   <figure style="margin:0" class="rot" aria-label="Project clips"><div class="rv" id="rv"></div><p class="cap" id="rcap"></p></figure>
 </header>
 <div class="stats" id="stats"></div>
+<section class="hm">
+  <div class="hm-stage" id="hmstage"></div>
+  <div class="hm-flow">
+    <div class="hm-block" data-k="intro"><div class="wrap"><div class="hm-panel"><p class="meta">Built from the ground up</p><h2>Every robot I build is a stack of systems.</h2><p class="lead">Scroll to take this one apart. It’s an original design: each system maps to work I’ve done.</p></div></div></div>
+    <div class="hm-block" data-k="explode"><div class="wrap"><div class="hm-panel"><p class="meta">Exploded view</p><h2>Perception, learning, hardware, locomotion.</h2><p class="lead">One machine, five systems. Here is where each of my projects lives.</p></div></div></div>
+    <div class="hm-block" data-k="head"><div class="wrap"><div class="hm-panel"><p class="meta">Head · perception &amp; estimation</p><h2>Knowing where things are.</h2><p class="lead">Depth cameras, IMUs and filters that turn noisy sensors into a pose the controller can trust.</p><p class="hm-chips"><a href="projects.html#depthgate">DepthGate →</a><a href="projects.html#navbot">SLAM NavBot →</a><a href="projects.html#worma">WorMa incline estimator →</a></p></div></div></div>
+    <div class="hm-block" data-k="torso"><div class="wrap"><div class="hm-panel"><p class="meta">Torso · compute &amp; learning</p><h2>Deciding what to do.</h2><p class="lead">Policies trained in simulation, a learned manager, and the onboard compute that runs them.</p><p class="hm-chips"><a href="projects.html#worma">WorMa →</a><a href="projects.html#touchline">Touchline →</a><a href="projects.html#tankbot">TankBot →</a></p></div></div></div>
+    <div class="hm-block" data-k="arm"><div class="wrap"><div class="hm-panel"><p class="meta">Arm · hardware &amp; manipulation</p><h2>Actuators that hold up on real hardware.</h2><p class="lead">Bus servos, flexure hinges, load-cell rigs and a stabilized platform, each tested on the bench.</p><p class="hm-chips"><a href="projects.html#ciri">CIRI →</a><a href="projects.html#tankbot">TankBot →</a><a href="projects.html#pendulum">Inverted pendulum →</a></p></div></div></div>
+    <div class="hm-block" data-k="wrist"><div class="wrap"><div class="hm-panel"><p class="meta">Wrist · wearables</p><h2>Sensing the human.</h2><p class="lead">Wrist and foot sensors with real-time firmware, streaming to a phone or a browser.</p><p class="hm-chips"><a href="projects.html#synapsense">SynapSense →</a><a href="projects.html#vela">VELA →</a></p></div></div></div>
+    <div class="hm-block" data-k="leg"><div class="wrap"><div class="hm-panel"><p class="meta">Legs · locomotion</p><h2>Moving through the world.</h2><p class="lead">Gaits and controllers for crawling, swimming, climbing and driving.</p><p class="hm-chips"><a href="projects.html#worma">WorMa →</a><a href="projects.html#ciri">CIRI →</a><a href="projects.html#navbot">SLAM NavBot →</a></p></div></div></div>
+    <div class="hm-block" data-k="outro"><div class="wrap"><div class="hm-panel"><p class="meta">Reassembled</p><h2>One machine, every layer.</h2><p class="lead">I take robots from simulation to firmware to the test bench.</p><p class="btns" style="margin:18px 0 0"><a class="btn pri" href="projects.html">View all projects</a></p></div></div></div>
+  </div>
+</section>
 <section><div class="wrap">
   <p class="meta">Selected work</p>
   <h2>Four projects, from learned locomotion to real-time state estimation.</h2>
@@ -45,6 +58,7 @@
 </div></section>
 </main>
 <footer><span>Aniketh Chigullapally · <a href="mailto:ac12281@nyu.edu">ac12281@nyu.edu</a> · <a href="https://www.linkedin.com/in/aniketh-chigullapally">LinkedIn</a> · <a href="https://github.com/chaniketh">GitHub</a></span><span>Press T for dark / bright</span></footer>
-<script src="site.js?v=202612172045"></script>
+<script src="site.js?v=202612172248"></script>
+<script src="humanoid.js?v=202612172300"></script>
 </body>
 </html>
