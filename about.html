@@ -7,7 +7,7 @@
 <meta name="claude:search" content="About page of a robotics portfolio: short bio with photo, focus areas, experience and education, skills, other builds and contact details. Dark page where each project has its own accent colour.">
 <meta name="description" content="Aniketh Chigullapally, robotics engineer: robot learning, MuJoCo simulation, test rigs and embedded hardware. M.S. Mechatronics and Robotics, NYU Tandon.">
 <script>(function(){var t=null;try{t=localStorage.getItem('pf-theme')}catch(e){}var r=document.documentElement;if(t&&!r.getAttribute('data-theme'))r.setAttribute('data-theme',t)})();</script>
-<link rel="stylesheet" href="site.css?v=202612131648">
+<link rel="stylesheet" href="site.css?v=202612171957">
 </head>
 <body data-page="about">
 <nav><div class="wrap"><a class="home" href="index.html">Aniketh Chigullapally</a><div class="links"><a data-p="home" href="index.html">Home</a><a data-p="projects" href="projects.html">Projects</a><a data-p="about" href="about.html">About me</a><a data-p="videos" href="videos.html">Demo videos</a></div><button id="theme" type="button" aria-label="Switch dark or bright theme">Bright</button></div></nav>
@@ -22,9 +22,53 @@
     <div class="btns"><a class="btn pri" href="projects.html">See my projects</a><a class="btn" href="https://www.linkedin.com/in/aniketh-chigullapally">LinkedIn</a><a class="btn" href="https://github.com/chaniketh">GitHub</a></div>
   </div>
 </div></section>
-<section><div class="wrap"><p class="meta">Focus</p><h2>Four things I do on every project.</h2><div class="fit" id="flist"></div></div></section>
-<section><div class="wrap"><p class="meta">Experience &amp; education</p><h2>Research, teaching and an engineering internship.</h2><div id="xlist"></div></div></section>
-<section><div class="wrap"><p class="meta">Skills</p><h2>Tools I use from simulation to solder.</h2><ul class="kw" id="slist"></ul></div></section>
+<section class="ax">
+  <div class="ax-stage" id="axarm"><p class="ax-intro"><span class="meta">How I'm built</span><br>Scroll, and the arm comes apart one part at a time.</p></div>
+  <div class="ax-flow wrap">
+    <div class="ax-gap ax-gap0"></div>
+    <article class="ax-sec ax-panel" data-part="shoulder" data-sub="Experience & education">
+      <p class="meta">01 · Shoulder</p><h2>Where everything connects: experience and education.</h2><div id="xlist"></div>
+    </article>
+    <div class="ax-gap"></div>
+    <article class="ax-sec ax-panel" data-part="bicep" data-sub="Projects">
+      <p class="meta">02 · Upper arm</p><h2>The strength: nine projects, from learned locomotion to wearables.</h2><div class="mini" id="plist2"></div>
+    </article>
+    <div class="ax-gap"></div>
+    <article class="ax-sec ax-panel" data-part="elbow" data-sub="How I work">
+      <p class="meta">03 · Elbow</p><h2>The joint everything bends around: four things I do on every project.</h2><div class="fit" id="flist"></div>
+    </article>
+    <div class="ax-gap"></div>
+    <article class="ax-sec ax-panel" data-part="forearm" data-sub="Skills">
+      <p class="meta">04 · Forearm</p><h2>Skills: the forearm drives the hand, so each finger is one skill group.</h2><p class="lead" style="margin:0">Scroll through the fingers, thumb to little finger.</p>
+    </article>
+    <div class="ax-gap"></div>
+    <article class="ax-sec ax-panel ax-fin" data-part="f0" data-sub="Control & estimation">
+      <p class="meta">05 · Thumb</p><h3>Control &amp; estimation</h3><p class="ax-note">The one that opposes everything else: it keeps the robot where it should be.</p>
+      <ul class="ax-tags"><li>State-space control</li><li>Pole placement</li><li>LQR / LQG</li><li>Kalman / EKF / UKF</li><li>Particle filters</li><li>Sensor fusion</li></ul>
+    </article>
+    <div class="ax-gap ax-gap-s"></div>
+    <article class="ax-sec ax-panel ax-fin" data-part="f1" data-sub="Robot learning & simulation">
+      <p class="meta">06 · Index</p><h3>Robot learning &amp; simulation</h3><p class="ax-note">What I point at most these days.</p>
+      <ul class="ax-tags"><li>PPO</li><li>Imitation learning</li><li>Reward design</li><li>PyTorch</li><li>Stable-Baselines3</li><li>Gymnasium</li><li>MuJoCo</li><li>CoppeliaSim</li><li>MATLAB / Simulink</li></ul>
+    </article>
+    <div class="ax-gap ax-gap-s"></div>
+    <article class="ax-sec ax-panel ax-fin" data-part="f2" data-sub="Robotics & perception">
+      <p class="meta">07 · Middle</p><h3>Robotics &amp; perception</h3><p class="ax-note">The longest reach: seeing and moving through the world.</p>
+      <ul class="ax-tags"><li>ROS</li><li>SLAM</li><li>LiDAR</li><li>OpenCV</li><li>Intel RealSense</li><li>Kinematics &amp; dynamics</li></ul>
+    </article>
+    <div class="ax-gap ax-gap-s"></div>
+    <article class="ax-sec ax-panel ax-fin" data-part="f3" data-sub="Hardware, embedded & data">
+      <p class="meta">08 · Ring</p><h3>Hardware, embedded &amp; data</h3><p class="ax-note">The commitment: boards, firmware and the data that proves it works.</p>
+      <ul class="ax-tags"><li>Jetson Orin</li><li>Raspberry Pi</li><li>ESP32</li><li>STM32</li><li>Arduino / UNO Q</li><li>Zephyr / RTOS</li><li>Dynamixel &amp; bus servos</li><li>IMUs</li><li>HX711 load cells</li><li>I2C / SPI / UART</li><li>Logging &amp; synchronisation</li><li>Endurance testing</li></ul>
+    </article>
+    <div class="ax-gap ax-gap-s"></div>
+    <article class="ax-sec ax-panel ax-fin" data-part="f4" data-sub="Software & mechanical">
+      <p class="meta">09 · Little</p><h3>Software &amp; mechanical</h3><p class="ax-note">Small, but it holds the grip together.</p>
+      <ul class="ax-tags"><li>Python</li><li>C++</li><li>C</li><li>MATLAB</li><li>Git</li><li>Linux</li><li>Docker</li><li>FastAPI</li><li>SolidWorks</li><li>Fusion 360</li><li>FDM 3D printing</li><li>KiCad</li></ul>
+    </article>
+    <div class="ax-gap"></div>
+  </div>
+</section>
 <section><div class="wrap"><p class="meta">Other builds</p><h2>Smaller projects that taught me the hardware side.</h2><ul class="kw" id="mlist"></ul></div></section>
 <section class="contact"><div class="wrap">
   <p class="meta">Contact</p>
@@ -33,6 +77,7 @@
 </div></section>
 </main>
 <footer><span>Aniketh Chigullapally · <a href="mailto:ac12281@nyu.edu">ac12281@nyu.edu</a> · <a href="https://www.linkedin.com/in/aniketh-chigullapally">LinkedIn</a> · <a href="https://github.com/chaniketh">GitHub</a></span><span>Press T for dark / bright</span></footer>
-<script src="site.js?v=202612131852"></script>
+<script src="site.js?v=202612171956"></script>
+<script src="arm.js?v=202612171956"></script>
 </body>
 </html>
